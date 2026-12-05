@@ -3970,6 +3970,12 @@
     let allDeals = [];
     let selectedDealMonth = 'all';
     let activeDealQuick = 'all';
+    let dealsInitialized = false;
+
+    function getLatestDealMonth() {
+      const months = [...new Set(allDeals.map(d => d.month).filter(Boolean))].sort().reverse();
+      return months[0] || 'all';
+    }
 
     const dealsCountBadge = document.getElementById('dealsCountBadge');
     const tabDealsDueBadge = document.getElementById('tabDealsDueBadge');
@@ -4096,6 +4102,10 @@
         if (!res.ok) return;
         const data = await res.json();
         allDeals = data.deals || [];
+        if (!dealsInitialized && allDeals.length > 0) {
+          selectedDealMonth = getLatestDealMonth();
+          dealsInitialized = true;
+        }
         populateDealsFilters();
         renderDealsDashboard();
       } catch (err) {
@@ -4132,7 +4142,7 @@
     function resetAllDealFilters() {
       dealsSearchInput.value = '';
       if (dealsFilterPeriod) dealsFilterPeriod.value = 'all';
-      selectedDealMonth = 'all';
+      selectedDealMonth = getLatestDealMonth();
       activeDealQuick = 'all';
       dealsFilterAgent.value = 'all';
       if (dealsSortBy) dealsSortBy.value = 'month_desc';
@@ -4198,7 +4208,9 @@
       const studiCnt = nonCancelled.filter(d => (d.partner || '').toLowerCase().includes('studi') || (d.clientName || '').toLowerCase().includes('studi')).length;
       const agentCnt = nonCancelled.filter(d => (d.agent || 'Direct').toLowerCase() !== 'direct').length;
 
-      if (qPillAll) qPillAll.textContent = `All Deals (${allDeals.length})`;
+      const latestM = getLatestDealMonth();
+      const latestCnt = allDeals.filter(d => d.month === latestM).length;
+      if (qPillAll) qPillAll.textContent = latestM !== 'all' ? `📅 ${formatMonthLabel(latestM)} (${latestCnt})` : `All Deals (${allDeals.length})`;
       if (qPillPending) qPillPending.textContent = `⚠️ Pending Dues (${dueCnt} · ${formatEur(dueSum)})`;
       if (qPillHolding) qPillHolding.textContent = `🛡️ Holding / Visa (${holdCnt} · ${formatEur(holdSum)})`;
       if (qPillUnsynced) qPillUnsynced.textContent = `📒 Not in Zoho (${unsyncedCnt})`;
@@ -4207,8 +4219,17 @@
 
       if (dealsQuickBar) {
         dealsQuickBar.querySelectorAll('.deal-quick-pill').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.quick === activeDealQuick);
+          const isLatestDefault = btn.dataset.quick === 'all' && activeDealQuick === 'all' && selectedDealMonth === latestM;
+          const isMatch = btn.dataset.quick === 'all' ? isLatestDefault : (btn.dataset.quick === activeDealQuick);
+          btn.classList.toggle('active', isMatch);
         });
+      }
+      if (btnShowAllMonths) {
+        const showingAll = selectedDealMonth === 'all';
+        btnShowAllMonths.textContent = showingAll ? `✓ All Months (${allDeals.length})` : `Show All Months (${allDeals.length})`;
+        btnShowAllMonths.style.background = showingAll ? '#EFF6FF' : '';
+        btnShowAllMonths.style.borderColor = showingAll ? 'var(--royal)' : '';
+        btnShowAllMonths.style.color = showingAll ? 'var(--royal)' : '';
       }
     }
 
@@ -4302,10 +4323,11 @@
         }
       }
       if (btnClearDealFilters) {
+        const latestM = getLatestDealMonth();
         const hasActiveFilter = Boolean(
           (dealsSearchInput.value || '').trim() ||
           (dealsFilterPeriod && dealsFilterPeriod.value !== 'all') ||
-          selectedDealMonth !== 'all' ||
+          selectedDealMonth !== latestM ||
           activeDealQuick !== 'all' ||
           dealsFilterAgent.value !== 'all' ||
           (dealsSortBy && dealsSortBy.value !== 'month_desc')
@@ -4821,18 +4843,31 @@
     if (btnShowAllMonths) {
       btnShowAllMonths.addEventListener('click', () => {
         selectedDealMonth = 'all';
+        activeDealQuick = 'all';
         renderDealsDashboard();
       });
     }
     if (kpiCardPending) {
       kpiCardPending.addEventListener('click', () => {
-        activeDealQuick = activeDealQuick === 'pending' ? 'all' : 'pending';
+        if (activeDealQuick === 'pending') {
+          activeDealQuick = 'all';
+          selectedDealMonth = getLatestDealMonth();
+        } else {
+          activeDealQuick = 'pending';
+          selectedDealMonth = 'all';
+        }
         renderDealsDashboard();
       });
     }
     if (kpiCardHolding) {
       kpiCardHolding.addEventListener('click', () => {
-        activeDealQuick = activeDealQuick === 'holding' ? 'all' : 'holding';
+        if (activeDealQuick === 'holding') {
+          activeDealQuick = 'all';
+          selectedDealMonth = getLatestDealMonth();
+        } else {
+          activeDealQuick = 'holding';
+          selectedDealMonth = 'all';
+        }
         renderDealsDashboard();
       });
     }
@@ -4868,21 +4903,39 @@
       });
     }
 
-    dealsSearchInput.addEventListener('input', renderDealsDashboard);
+    dealsSearchInput.addEventListener('input', () => {
+      if ((dealsSearchInput.value || '').trim()) {
+        selectedDealMonth = 'all';
+      }
+      renderDealsDashboard();
+    });
     if (dealsFilterPeriod) {
       dealsFilterPeriod.addEventListener('change', () => {
-        selectedDealMonth = 'all';
+        selectedDealMonth = dealsFilterPeriod.value === 'all' ? getLatestDealMonth() : 'all';
         renderDealsDashboard();
       });
     }
-    dealsFilterAgent.addEventListener('change', renderDealsDashboard);
+    dealsFilterAgent.addEventListener('change', () => {
+      if (dealsFilterAgent.value !== 'all') selectedDealMonth = 'all';
+      renderDealsDashboard();
+    });
     if (dealsSortBy) dealsSortBy.addEventListener('change', renderDealsDashboard);
 
     if (dealsQuickBar) {
       dealsQuickBar.querySelectorAll('.deal-quick-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.quick;
-          activeDealQuick = (activeDealQuick === mode && mode !== 'all') ? 'all' : mode;
+          if (mode === 'all') {
+            resetAllDealFilters();
+            return;
+          }
+          if (activeDealQuick === mode) {
+            activeDealQuick = 'all';
+            selectedDealMonth = getLatestDealMonth();
+          } else {
+            activeDealQuick = mode;
+            selectedDealMonth = 'all';
+          }
           renderDealsDashboard();
         });
       });
