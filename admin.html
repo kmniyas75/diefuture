@@ -1655,7 +1655,8 @@
 
           <select id="dealsFilterStatus" class="filter-select">
             <option value="all">All Statuses</option>
-            <option value="unpaid_all">⚠️ All Unpaid / Pending / Holding</option>
+            <option value="unpaid_all">⚠️ All Unpaid / Pending Dues</option>
+            <option value="holding_all">🛡️ All Holding / Visa Pending</option>
             <option value="paid">🟢 Paid</option>
             <option value="partial">🟠 Partial Paid</option>
             <option value="pending">🔴 Pending / Due</option>
@@ -4158,7 +4159,9 @@
       const list = allDeals.filter(d => {
         if (month !== 'all' && d.month !== month) return false;
         if (st === 'unpaid_all') {
-          if (d.status === 'paid' || d.status === 'cancelled') return false;
+          if (d.status === 'cancelled' || (Number(d.pendingAmountEUR) || 0) <= 0) return false;
+        } else if (st === 'holding_all') {
+          if (d.status !== 'holding' && d.status !== 'visa_pending') return false;
         } else if (st !== 'all' && d.status !== st) {
           return false;
         }
@@ -4254,7 +4257,7 @@
       const pendingPureDeals = activeNonCancelled.filter(d => (d.status === 'pending' || d.status === 'partial') && (Number(d.pendingAmountEUR) || 0) > 0);
       const pendingPureSum = pendingPureDeals.reduce((acc, d) => acc + (Number(d.pendingAmountEUR) || 0), 0);
       const holdingDeals = activeNonCancelled.filter(d => d.status === 'holding' || d.status === 'visa_pending');
-      const holdingSum = holdingDeals.reduce((acc, d) => acc + (Number(d.pendingAmountEUR) || 0), 0);
+      const holdingSum = holdingDeals.reduce((acc, d) => acc + (Number(d.totalAmountEUR) || 0), 0);
       const totalVolume = activeNonCancelled.reduce((acc, d) => acc + (Number(d.totalAmountEUR) || 0), 0);
       const agentSplitSum = activeNonCancelled.reduce((acc, d) => acc + (Number(d.agentSplitEUR) || 0), 0);
       const zohoSyncedCount = activeNonCancelled.filter(d => d.zohoSynced).length;
@@ -4631,13 +4634,18 @@
       if (unpaidList.length > 0) {
         lines.push('⏳ *Pending / Holding / Visa:*');
         unpaidList.forEach(d => {
-          const tagMap = {
-            partial: `Paid €${d.receivedAmountEUR} / Due €${d.pendingAmountEUR}`,
-            pending: `Due €${d.pendingAmountEUR}`,
-            holding: `Holding €${d.pendingAmountEUR}`,
-            visa_pending: `Visa Pending €${d.pendingAmountEUR}`
-          };
-          const tag = tagMap[d.status] || `Due €${d.pendingAmountEUR}`;
+          let tag = `Due €${d.pendingAmountEUR}`;
+          if (d.status === 'partial') {
+            tag = `Paid €${d.receivedAmountEUR} / Due €${d.pendingAmountEUR}`;
+          } else if (d.status === 'holding') {
+            tag = d.receivedAmountEUR >= d.totalAmountEUR
+              ? `€${d.receivedAmountEUR} Paid (Holding)`
+              : `Holding · Due €${d.pendingAmountEUR}`;
+          } else if (d.status === 'visa_pending') {
+            tag = d.receivedAmountEUR >= d.totalAmountEUR
+              ? `€${d.receivedAmountEUR} Paid (Visa Pending)`
+              : `Visa Pending · Due €${d.pendingAmountEUR}`;
+          }
           const extras = [
             d.city,
             d.partner,
@@ -4652,12 +4660,14 @@
 
       const collectedTotal = filtered.reduce((s, d) => s + (Number(d.receivedAmountEUR) || 0), 0);
       const pendingTotal = filtered.reduce((s, d) => s + (Number(d.pendingAmountEUR) || 0), 0);
+      const holdingTotal = filtered.filter(d => d.status === 'holding' || d.status === 'visa_pending').reduce((s, d) => s + (Number(d.totalAmountEUR) || 0), 0);
       const grandTotal = filtered.reduce((s, d) => s + (Number(d.totalAmountEUR) || 0), 0);
       const splitTotal = filtered.reduce((s, d) => s + (Number(d.agentSplitEUR) || 0), 0);
 
       lines.push(`📊 *Totals (${filtered.length} deals):*`);
       lines.push(`• Collected: *€${collectedTotal}*`);
-      if (pendingTotal > 0) lines.push(`• Pending / Holding: *€${pendingTotal}*`);
+      if (pendingTotal > 0) lines.push(`• Pending Due: *€${pendingTotal}*`);
+      if (holdingTotal > 0) lines.push(`• Held Conditional (Visa/Holding): *€${holdingTotal}*`);
       lines.push(`• Deal Volume: *€${grandTotal}*`);
       if (splitTotal > 0) lines.push(`• Agent Split Payable: €${splitTotal}`);
 
@@ -4788,7 +4798,7 @@
     }
     if (kpiCardHolding) {
       kpiCardHolding.addEventListener('click', () => {
-        dealsFilterStatus.value = 'holding';
+        dealsFilterStatus.value = 'holding_all';
         renderDealsDashboard();
       });
     }
