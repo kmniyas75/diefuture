@@ -1,5 +1,4 @@
 import { MongoClient, ObjectId } from 'mongodb';
-import { HISTORICAL_DEALS } from '../lib/historical-deals.js';
 
 const DEALS_COLLECTION = 'deals';
 
@@ -86,43 +85,8 @@ export default async function handler(req, res) {
       return res.status(200).json({ count: deals.length, deals });
     }
 
-    // POST /api/deals (Create single deal OR idempotent seed_history)
+    // POST /api/deals (Create single deal)
     if (req.method === 'POST') {
-      if (req.body && req.body.action === 'seed_history') {
-        const now = new Date();
-        const ops = HISTORICAL_DEALS.map((raw, i) => {
-          const normalized = normalizeDealPayload(raw);
-          return {
-            updateOne: {
-              filter: { dealCode: raw.dealCode },
-              update: {
-                $setOnInsert: {
-                  dealCode: raw.dealCode,
-                  ...normalized,
-                  source: 'whatsapp_import',
-                  createdAt: new Date(now.getTime() - (HISTORICAL_DEALS.length - i) * 1000),
-                  updatedAt: now
-                }
-              },
-              upsert: true
-            }
-          };
-        });
-
-        const bulkRes = await col.bulkWrite(ops, { ordered: false });
-        const inserted = bulkRes.upsertedCount || 0;
-        const skipped = HISTORICAL_DEALS.length - inserted;
-
-        const totalCount = await col.countDocuments({});
-        return res.status(200).json({
-          success: true,
-          inserted,
-          skipped,
-          totalCount,
-          message: `Imported ${inserted} historical deals (${skipped} already existed).`
-        });
-      }
-
       const normalized = normalizeDealPayload(req.body || {});
       if (!normalized.clientName) {
         return res.status(400).json({ error: 'Client / deal name is required.' });
