@@ -1350,6 +1350,39 @@
       color: #B45309;
       border: 1px solid #FDE68A;
     }
+    .deals-quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .deal-quick-pill {
+      font-family: var(--f-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .deal-quick-pill:hover {
+      border-color: var(--royal);
+      color: var(--royal);
+      background: #EFF6FF;
+    }
+    .deal-quick-pill.active {
+      background: var(--royal);
+      color: #FFFFFF;
+      border-color: var(--royal);
+      box-shadow: 0 2px 6px rgba(0, 85, 255, 0.22);
+    }
   </style>
 </head>
 <body class="admin-body">
@@ -1644,10 +1677,28 @@
         </div>
       </div>
 
+      <!-- 1-CLICK QUICK FILTER PILLS -->
+      <div class="deals-quick-bar" id="dealsQuickBar">
+        <button type="button" class="deal-quick-pill active" data-quick="all" id="qPillAll">All Deals</button>
+        <button type="button" class="deal-quick-pill" data-quick="pending" id="qPillPending">⚠️ Pending Dues</button>
+        <button type="button" class="deal-quick-pill" data-quick="holding" id="qPillHolding">🛡️ Holding / Visa</button>
+        <button type="button" class="deal-quick-pill" data-quick="unsynced" id="qPillUnsynced">📒 Not in Zoho</button>
+        <button type="button" class="deal-quick-pill" data-quick="studiflats" id="qPillStudiflats">🏢 Studiflats</button>
+        <button type="button" class="deal-quick-pill" data-quick="agents" id="qPillAgents">🤝 Agent Deals</button>
+      </div>
+
       <!-- CONTROLS: SEARCH, FILTERS & SORT -->
       <div class="controls-bar" style="flex-direction:column; align-items:stretch; gap:10px;">
         <div class="controls-left" style="width:100%; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <input type="text" id="dealsSearchInput" class="search-input" style="flex:1 1 240px; min-width:200px;" placeholder="🔍 Search client, city, partner, agent, due date, notes..." />
+
+          <select id="dealsFilterPeriod" class="filter-select">
+            <option value="all">Period: All Time</option>
+            <option value="2026">Year: 2026</option>
+            <option value="2025">Year: 2025</option>
+            <option value="fy2627">FY 2026–27 (Apr–Mar)</option>
+            <option value="fy2526">FY 2025–26 (Apr–Mar)</option>
+          </select>
 
           <select id="dealsFilterMonth" class="filter-select">
             <option value="all">All Months</option>
@@ -1655,7 +1706,7 @@
 
           <select id="dealsFilterStatus" class="filter-select">
             <option value="all">All Statuses</option>
-            <option value="unpaid_all">⚠️ All Unpaid / Pending Dues</option>
+            <option value="unpaid_all">⚠️ All Pending Dues</option>
             <option value="holding_all">🛡️ All Holding / Visa Pending</option>
             <option value="paid">🟢 Paid</option>
             <option value="partial">🟠 Partial Paid</option>
@@ -1663,14 +1714,6 @@
             <option value="holding">🔵 Holding</option>
             <option value="visa_pending">🟣 Visa Pending</option>
             <option value="cancelled">⚪ Cancelled</option>
-          </select>
-
-          <select id="dealsFilterCity" class="filter-select">
-            <option value="all">All Cities</option>
-          </select>
-
-          <select id="dealsFilterPartner" class="filter-select">
-            <option value="all">All Partners</option>
           </select>
 
           <select id="dealsFilterAgent" class="filter-select">
@@ -1691,7 +1734,7 @@
             <option value="client_asc">Sort: Client A → Z</option>
           </select>
 
-          <button type="button" id="btnClearDealFilters" class="btn-line" style="display:none; padding:9px 12px; font-size:12.5px; font-weight:700; color:#DC2626; border-color:#FECACA; background:#FEF2F2; cursor:pointer;">✕ Clear Filters</button>
+          <button type="button" id="btnClearDealFilters" class="btn-line" style="display:none; padding:9px 12px; font-size:12.5px; font-weight:700; color:#DC2626; border-color:#FECACA; background:#FEF2F2; cursor:pointer;">✕ Clear</button>
           <button type="button" id="btnRefreshDeals" class="btn-line" style="padding:9px 14px; font-size:13px; cursor:pointer;">↻ Refresh</button>
         </div>
       </div>
@@ -3967,12 +4010,18 @@
 
     const dealsSearchInput = document.getElementById('dealsSearchInput');
     const dealsFilterMonth = document.getElementById('dealsFilterMonth');
+    const dealsFilterPeriod = document.getElementById('dealsFilterPeriod');
     const dealsFilterStatus = document.getElementById('dealsFilterStatus');
-    const dealsFilterCity = document.getElementById('dealsFilterCity');
-    const dealsFilterPartner = document.getElementById('dealsFilterPartner');
     const dealsFilterAgent = document.getElementById('dealsFilterAgent');
     const dealsFilterZoho = document.getElementById('dealsFilterZoho');
     const dealsSortBy = document.getElementById('dealsSortBy');
+    const dealsQuickBar = document.getElementById('dealsQuickBar');
+    const qPillAll = document.getElementById('qPillAll');
+    const qPillPending = document.getElementById('qPillPending');
+    const qPillHolding = document.getElementById('qPillHolding');
+    const qPillUnsynced = document.getElementById('qPillUnsynced');
+    const qPillStudiflats = document.getElementById('qPillStudiflats');
+    const qPillAgents = document.getElementById('qPillAgents');
     const dealsTableMeta = document.getElementById('dealsTableMeta');
     const btnClearDealFilters = document.getElementById('btnClearDealFilters');
     const btnEmptyClearFilters = document.getElementById('btnEmptyClearFilters');
@@ -4077,8 +4126,6 @@
 
     function populateDealsFilters() {
       const prevMonth = dealsFilterMonth.value || 'all';
-      const prevCity = dealsFilterCity ? dealsFilterCity.value : 'all';
-      const prevPartner = dealsFilterPartner ? dealsFilterPartner.value : 'all';
       const prevAgent = dealsFilterAgent.value || 'all';
 
       const months = [...new Set(allDeals.map(d => d.month).filter(Boolean))].sort().reverse();
@@ -4093,36 +4140,8 @@
         dealsFilterMonth.value = prevMonth;
       }
 
-      if (dealsFilterCity) {
-        const cities = [...new Set(allDeals.map(d => (d.city || '').trim()).filter(Boolean))].sort();
-        dealsFilterCity.innerHTML = '<option value="all">All Cities (' + cities.length + ')</option>';
-        cities.forEach(c => {
-          const opt = document.createElement('option');
-          opt.value = c;
-          opt.textContent = c;
-          dealsFilterCity.appendChild(opt);
-        });
-        if ([...dealsFilterCity.options].some(o => o.value === prevCity)) {
-          dealsFilterCity.value = prevCity;
-        }
-      }
-
-      if (dealsFilterPartner) {
-        const partners = [...new Set(allDeals.map(d => (d.partner || '').trim()).filter(Boolean))].sort();
-        dealsFilterPartner.innerHTML = '<option value="all">All Partners (' + partners.length + ')</option>';
-        partners.forEach(p => {
-          const opt = document.createElement('option');
-          opt.value = p;
-          opt.textContent = p;
-          dealsFilterPartner.appendChild(opt);
-        });
-        if ([...dealsFilterPartner.options].some(o => o.value === prevPartner)) {
-          dealsFilterPartner.value = prevPartner;
-        }
-      }
-
       const agents = [...new Set(allDeals.map(d => (d.agent || 'Direct').trim()).filter(Boolean))].sort();
-      dealsFilterAgent.innerHTML = '<option value="all">All Agents (' + agents.length + ')</option>';
+      dealsFilterAgent.innerHTML = '<option value="all">All Agents</option><option value="__agents_only__">🤝 Agents Only (Excl. Direct)</option>';
       agents.forEach(a => {
         const opt = document.createElement('option');
         opt.value = a;
@@ -4134,12 +4153,21 @@
       }
     }
 
+    function matchesDealPeriod(monthStr, periodVal) {
+      if (!periodVal || periodVal === 'all') return true;
+      if (!monthStr) return false;
+      if (periodVal === '2026') return monthStr.startsWith('2026-');
+      if (periodVal === '2025') return monthStr.startsWith('2025-');
+      if (periodVal === 'fy2627') return monthStr >= '2026-04' && monthStr <= '2027-03';
+      if (periodVal === 'fy2526') return monthStr >= '2025-04' && monthStr <= '2026-03';
+      return true;
+    }
+
     function resetAllDealFilters() {
       dealsSearchInput.value = '';
+      if (dealsFilterPeriod) dealsFilterPeriod.value = 'all';
       dealsFilterMonth.value = 'all';
       dealsFilterStatus.value = 'all';
-      if (dealsFilterCity) dealsFilterCity.value = 'all';
-      if (dealsFilterPartner) dealsFilterPartner.value = 'all';
       dealsFilterAgent.value = 'all';
       dealsFilterZoho.value = 'all';
       if (dealsSortBy) dealsSortBy.value = 'month_desc';
@@ -4148,15 +4176,15 @@
 
     function getFilteredDeals() {
       const q = (dealsSearchInput.value || '').toLowerCase().trim();
+      const period = dealsFilterPeriod ? dealsFilterPeriod.value : 'all';
       const month = dealsFilterMonth.value;
       const st = dealsFilterStatus.value;
-      const city = dealsFilterCity ? dealsFilterCity.value : 'all';
-      const partner = dealsFilterPartner ? dealsFilterPartner.value : 'all';
       const agent = dealsFilterAgent.value;
       const zoho = dealsFilterZoho.value;
       const sortBy = dealsSortBy ? dealsSortBy.value : 'month_desc';
 
       const list = allDeals.filter(d => {
+        if (!matchesDealPeriod(d.month, period)) return false;
         if (month !== 'all' && d.month !== month) return false;
         if (st === 'unpaid_all') {
           if (d.status === 'cancelled' || (Number(d.pendingAmountEUR) || 0) <= 0) return false;
@@ -4165,9 +4193,11 @@
         } else if (st !== 'all' && d.status !== st) {
           return false;
         }
-        if (city !== 'all' && (d.city || '').trim().toLowerCase() !== city.toLowerCase()) return false;
-        if (partner !== 'all' && (d.partner || '').trim().toLowerCase() !== partner.toLowerCase()) return false;
-        if (agent !== 'all' && (d.agent || 'Direct').toLowerCase() !== agent.toLowerCase()) return false;
+        if (agent === '__agents_only__') {
+          if ((d.agent || 'Direct').trim().toLowerCase() === 'direct') return false;
+        } else if (agent !== 'all' && (d.agent || 'Direct').toLowerCase() !== agent.toLowerCase()) {
+          return false;
+        }
         if (zoho === 'synced' && !d.zohoSynced) return false;
         if (zoho === 'unsynced' && d.zohoSynced) return false;
 
@@ -4189,6 +4219,45 @@
       });
 
       return list;
+    }
+
+    function updateQuickPillsUI() {
+      const nonCancelled = allDeals.filter(d => d.status !== 'cancelled');
+      const dueSum = nonCancelled.reduce((s, d) => s + (Number(d.pendingAmountEUR) || 0), 0);
+      const dueCnt = nonCancelled.filter(d => (Number(d.pendingAmountEUR) || 0) > 0).length;
+      const holdCnt = nonCancelled.filter(d => d.status === 'holding' || d.status === 'visa_pending').length;
+      const holdSum = nonCancelled.filter(d => d.status === 'holding' || d.status === 'visa_pending').reduce((s, d) => s + (Number(d.totalAmountEUR) || 0), 0);
+      const unsyncedCnt = nonCancelled.filter(d => !d.zohoSynced).length;
+      const studiCnt = nonCancelled.filter(d => (d.partner || '').toLowerCase().includes('studi') || (d.clientName || '').toLowerCase().includes('studi')).length;
+      const agentCnt = nonCancelled.filter(d => (d.agent || 'Direct').toLowerCase() !== 'direct').length;
+
+      if (qPillAll) qPillAll.textContent = `All Deals (${allDeals.length})`;
+      if (qPillPending) qPillPending.textContent = `⚠️ Pending Dues (${dueCnt} · ${formatEur(dueSum)})`;
+      if (qPillHolding) qPillHolding.textContent = `🛡️ Holding / Visa (${holdCnt} · ${formatEur(holdSum)})`;
+      if (qPillUnsynced) qPillUnsynced.textContent = `📒 Not in Zoho (${unsyncedCnt})`;
+      if (qPillStudiflats) qPillStudiflats.textContent = `🏢 Studiflats (${studiCnt})`;
+      if (qPillAgents) qPillAgents.textContent = `🤝 Agent Deals (${agentCnt})`;
+
+      const qVal = (dealsSearchInput.value || '').trim().toLowerCase();
+      const stVal = dealsFilterStatus.value;
+      const agVal = dealsFilterAgent.value;
+      const zoVal = dealsFilterZoho.value;
+      const pVal = dealsFilterPeriod ? dealsFilterPeriod.value : 'all';
+      const mVal = dealsFilterMonth.value;
+
+      let activeQuick = '';
+      if (!qVal && pVal === 'all' && mVal === 'all' && stVal === 'all' && agVal === 'all' && zoVal === 'all') activeQuick = 'all';
+      else if (stVal === 'unpaid_all' && !qVal && agVal === 'all' && zoVal === 'all') activeQuick = 'pending';
+      else if (stVal === 'holding_all' && !qVal && agVal === 'all' && zoVal === 'all') activeQuick = 'holding';
+      else if (zoVal === 'unsynced' && !qVal && stVal === 'all' && agVal === 'all') activeQuick = 'unsynced';
+      else if (qVal === 'studiflats' && stVal === 'all' && agVal === 'all' && zoVal === 'all') activeQuick = 'studiflats';
+      else if (agVal === '__agents_only__' && !qVal && stVal === 'all' && zoVal === 'all') activeQuick = 'agents';
+
+      if (dealsQuickBar) {
+        dealsQuickBar.querySelectorAll('.deal-quick-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.quick === activeQuick);
+        });
+      }
     }
 
     function renderDealsMonthStrip() {
@@ -4272,16 +4341,17 @@
       if (btnClearDealFilters) {
         const hasActiveFilter = Boolean(
           (dealsSearchInput.value || '').trim() ||
+          (dealsFilterPeriod && dealsFilterPeriod.value !== 'all') ||
           dealsFilterMonth.value !== 'all' ||
           dealsFilterStatus.value !== 'all' ||
-          (dealsFilterCity && dealsFilterCity.value !== 'all') ||
-          (dealsFilterPartner && dealsFilterPartner.value !== 'all') ||
           dealsFilterAgent.value !== 'all' ||
           dealsFilterZoho.value !== 'all' ||
           (dealsSortBy && dealsSortBy.value !== 'month_desc')
         );
         btnClearDealFilters.style.display = hasActiveFilter ? 'inline-flex' : 'none';
       }
+
+      updateQuickPillsUI();
 
       const inrApprox = Math.round(collectedSum * (adminEurRate || 108.5));
       kpiDealsCollected.textContent = formatEur(collectedSum);
@@ -4804,13 +4874,37 @@
     }
 
     dealsSearchInput.addEventListener('input', renderDealsDashboard);
+    if (dealsFilterPeriod) {
+      dealsFilterPeriod.addEventListener('change', () => {
+        dealsFilterMonth.value = 'all';
+        renderDealsDashboard();
+      });
+    }
     dealsFilterMonth.addEventListener('change', renderDealsDashboard);
     dealsFilterStatus.addEventListener('change', renderDealsDashboard);
-    if (dealsFilterCity) dealsFilterCity.addEventListener('change', renderDealsDashboard);
-    if (dealsFilterPartner) dealsFilterPartner.addEventListener('change', renderDealsDashboard);
     dealsFilterAgent.addEventListener('change', renderDealsDashboard);
     dealsFilterZoho.addEventListener('change', renderDealsDashboard);
     if (dealsSortBy) dealsSortBy.addEventListener('change', renderDealsDashboard);
+
+    if (dealsQuickBar) {
+      dealsQuickBar.querySelectorAll('.deal-quick-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.quick;
+          dealsSearchInput.value = '';
+          if (dealsFilterPeriod) dealsFilterPeriod.value = 'all';
+          dealsFilterMonth.value = 'all';
+          dealsFilterStatus.value = 'all';
+          dealsFilterAgent.value = 'all';
+          dealsFilterZoho.value = 'all';
+          if (mode === 'pending') dealsFilterStatus.value = 'unpaid_all';
+          else if (mode === 'holding') dealsFilterStatus.value = 'holding_all';
+          else if (mode === 'unsynced') dealsFilterZoho.value = 'unsynced';
+          else if (mode === 'studiflats') dealsSearchInput.value = 'Studiflats';
+          else if (mode === 'agents') dealsFilterAgent.value = '__agents_only__';
+          renderDealsDashboard();
+        });
+      });
+    }
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
