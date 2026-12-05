@@ -106,6 +106,26 @@ export default async function handler(req, res) {
 
     // PATCH /api/deals or /api/deals/:id
     if (req.method === 'PATCH') {
+      // Bulk Zoho sync toggle: { action: 'bulk_zoho', ids: [...], zohoSynced: true }
+      if (req.body && req.body.action === 'bulk_zoho') {
+        const rawIds = Array.isArray(req.body.ids) ? req.body.ids : [];
+        const validIds = rawIds.filter(id => ObjectId.isValid(id)).map(id => new ObjectId(id));
+        if (validIds.length === 0) {
+          return res.status(400).json({ error: 'At least one valid deal id is required.' });
+        }
+        const zohoSynced = req.body.zohoSynced !== undefined ? Boolean(req.body.zohoSynced) : true;
+        const result = await col.updateMany(
+          { _id: { $in: validIds } },
+          { $set: { zohoSynced, updatedAt: new Date() } }
+        );
+        return res.status(200).json({
+          success: true,
+          matched: result.matchedCount,
+          updated: result.modifiedCount,
+          zohoSynced
+        });
+      }
+
       const targetId = req.query?.id || req.body?.id;
       if (!targetId || !ObjectId.isValid(targetId)) {
         return res.status(400).json({ error: 'Valid deal id is required.' });

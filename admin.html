@@ -1687,7 +1687,7 @@
         <button type="button" class="deal-quick-pill" data-quick="agents" id="qPillAgents">🤝 Agent Deals</button>
       </div>
 
-      <!-- CONTROLS: SEARCH, FILTERS & SORT -->
+      <!-- CONTROLS: COMPACT SEARCH + 3 ESSENTIAL DROPDOWNS -->
       <div class="controls-bar" style="flex-direction:column; align-items:stretch; gap:10px;">
         <div class="controls-left" style="width:100%; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <input type="text" id="dealsSearchInput" class="search-input" style="flex:1 1 240px; min-width:200px;" placeholder="🔍 Search client, city, partner, agent, due date, notes..." />
@@ -1700,30 +1700,8 @@
             <option value="fy2526">FY 2025–26 (Apr–Mar)</option>
           </select>
 
-          <select id="dealsFilterMonth" class="filter-select">
-            <option value="all">All Months</option>
-          </select>
-
-          <select id="dealsFilterStatus" class="filter-select">
-            <option value="all">All Statuses</option>
-            <option value="unpaid_all">⚠️ All Pending Dues</option>
-            <option value="holding_all">🛡️ All Holding / Visa Pending</option>
-            <option value="paid">🟢 Paid</option>
-            <option value="partial">🟠 Partial Paid</option>
-            <option value="pending">🔴 Pending / Due</option>
-            <option value="holding">🔵 Holding</option>
-            <option value="visa_pending">🟣 Visa Pending</option>
-            <option value="cancelled">⚪ Cancelled</option>
-          </select>
-
           <select id="dealsFilterAgent" class="filter-select">
             <option value="all">All Agents</option>
-          </select>
-
-          <select id="dealsFilterZoho" class="filter-select">
-            <option value="all">Zoho: All</option>
-            <option value="unsynced">Zoho: Not Synced</option>
-            <option value="synced">Zoho: Synced ✓</option>
           </select>
 
           <select id="dealsSortBy" class="filter-select">
@@ -1747,7 +1725,8 @@
             <h3 style="font-size:15.5px; font-weight:700; color:var(--ink);">Deal Ledger Entries</h3>
             <div id="dealsTableMeta" style="font-size:12px; color:var(--ink-3);">Showing 0 of 0 deals</div>
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btnBulkZohoSync" class="btn-line" style="display:none; padding:7px 14px; font-size:12.5px; font-weight:700; color:#065F46; border-color:#A7F3D0; background:#ECFDF5; cursor:pointer;">✓ Mark Visible Synced to Zoho</button>
             <button type="button" id="btnOpenAddDealTable" class="btn-electric" style="padding:7px 14px; font-size:12.5px; font-weight:700; cursor:pointer;">+ New Deal</button>
           </div>
         </div>
@@ -3989,6 +3968,8 @@
     // ─────────────────────────────────────────────────────────────
 
     let allDeals = [];
+    let selectedDealMonth = 'all';
+    let activeDealQuick = 'all';
 
     const dealsCountBadge = document.getElementById('dealsCountBadge');
     const tabDealsDueBadge = document.getElementById('tabDealsDueBadge');
@@ -4009,11 +3990,8 @@
     const kpiCardHolding = document.getElementById('kpiCardHolding');
 
     const dealsSearchInput = document.getElementById('dealsSearchInput');
-    const dealsFilterMonth = document.getElementById('dealsFilterMonth');
     const dealsFilterPeriod = document.getElementById('dealsFilterPeriod');
-    const dealsFilterStatus = document.getElementById('dealsFilterStatus');
     const dealsFilterAgent = document.getElementById('dealsFilterAgent');
-    const dealsFilterZoho = document.getElementById('dealsFilterZoho');
     const dealsSortBy = document.getElementById('dealsSortBy');
     const dealsQuickBar = document.getElementById('dealsQuickBar');
     const qPillAll = document.getElementById('qPillAll');
@@ -4023,6 +4001,7 @@
     const qPillStudiflats = document.getElementById('qPillStudiflats');
     const qPillAgents = document.getElementById('qPillAgents');
     const dealsTableMeta = document.getElementById('dealsTableMeta');
+    const btnBulkZohoSync = document.getElementById('btnBulkZohoSync');
     const btnClearDealFilters = document.getElementById('btnClearDealFilters');
     const btnEmptyClearFilters = document.getElementById('btnEmptyClearFilters');
     const btnShowAllMonths = document.getElementById('btnShowAllMonths');
@@ -4125,20 +4104,7 @@
     }
 
     function populateDealsFilters() {
-      const prevMonth = dealsFilterMonth.value || 'all';
       const prevAgent = dealsFilterAgent.value || 'all';
-
-      const months = [...new Set(allDeals.map(d => d.month).filter(Boolean))].sort().reverse();
-      dealsFilterMonth.innerHTML = '<option value="all">All Months (' + months.length + ')</option>';
-      months.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m;
-        opt.textContent = formatMonthFull(m);
-        dealsFilterMonth.appendChild(opt);
-      });
-      if ([...dealsFilterMonth.options].some(o => o.value === prevMonth)) {
-        dealsFilterMonth.value = prevMonth;
-      }
 
       const agents = [...new Set(allDeals.map(d => (d.agent || 'Direct').trim()).filter(Boolean))].sort();
       dealsFilterAgent.innerHTML = '<option value="all">All Agents</option><option value="__agents_only__">🤝 Agents Only (Excl. Direct)</option>';
@@ -4166,10 +4132,9 @@
     function resetAllDealFilters() {
       dealsSearchInput.value = '';
       if (dealsFilterPeriod) dealsFilterPeriod.value = 'all';
-      dealsFilterMonth.value = 'all';
-      dealsFilterStatus.value = 'all';
+      selectedDealMonth = 'all';
+      activeDealQuick = 'all';
       dealsFilterAgent.value = 'all';
-      dealsFilterZoho.value = 'all';
       if (dealsSortBy) dealsSortBy.value = 'month_desc';
       renderDealsDashboard();
     }
@@ -4177,29 +4142,31 @@
     function getFilteredDeals() {
       const q = (dealsSearchInput.value || '').toLowerCase().trim();
       const period = dealsFilterPeriod ? dealsFilterPeriod.value : 'all';
-      const month = dealsFilterMonth.value;
-      const st = dealsFilterStatus.value;
       const agent = dealsFilterAgent.value;
-      const zoho = dealsFilterZoho.value;
       const sortBy = dealsSortBy ? dealsSortBy.value : 'month_desc';
 
       const list = allDeals.filter(d => {
         if (!matchesDealPeriod(d.month, period)) return false;
-        if (month !== 'all' && d.month !== month) return false;
-        if (st === 'unpaid_all') {
+        if (selectedDealMonth !== 'all' && d.month !== selectedDealMonth) return false;
+
+        if (activeDealQuick === 'pending') {
           if (d.status === 'cancelled' || (Number(d.pendingAmountEUR) || 0) <= 0) return false;
-        } else if (st === 'holding_all') {
+        } else if (activeDealQuick === 'holding') {
           if (d.status !== 'holding' && d.status !== 'visa_pending') return false;
-        } else if (st !== 'all' && d.status !== st) {
-          return false;
+        } else if (activeDealQuick === 'unsynced') {
+          if (d.status === 'cancelled' || d.zohoSynced) return false;
+        } else if (activeDealQuick === 'studiflats') {
+          const isStudi = (d.partner || '').toLowerCase().includes('studi') || (d.clientName || '').toLowerCase().includes('studi');
+          if (!isStudi) return false;
+        } else if (activeDealQuick === 'agents') {
+          if ((d.agent || 'Direct').trim().toLowerCase() === 'direct') return false;
         }
+
         if (agent === '__agents_only__') {
           if ((d.agent || 'Direct').trim().toLowerCase() === 'direct') return false;
         } else if (agent !== 'all' && (d.agent || 'Direct').toLowerCase() !== agent.toLowerCase()) {
           return false;
         }
-        if (zoho === 'synced' && !d.zohoSynced) return false;
-        if (zoho === 'unsynced' && d.zohoSynced) return false;
 
         if (q) {
           const hay = [
@@ -4238,33 +4205,20 @@
       if (qPillStudiflats) qPillStudiflats.textContent = `🏢 Studiflats (${studiCnt})`;
       if (qPillAgents) qPillAgents.textContent = `🤝 Agent Deals (${agentCnt})`;
 
-      const qVal = (dealsSearchInput.value || '').trim().toLowerCase();
-      const stVal = dealsFilterStatus.value;
-      const agVal = dealsFilterAgent.value;
-      const zoVal = dealsFilterZoho.value;
-      const pVal = dealsFilterPeriod ? dealsFilterPeriod.value : 'all';
-      const mVal = dealsFilterMonth.value;
-
-      let activeQuick = '';
-      if (!qVal && pVal === 'all' && mVal === 'all' && stVal === 'all' && agVal === 'all' && zoVal === 'all') activeQuick = 'all';
-      else if (stVal === 'unpaid_all' && !qVal && agVal === 'all' && zoVal === 'all') activeQuick = 'pending';
-      else if (stVal === 'holding_all' && !qVal && agVal === 'all' && zoVal === 'all') activeQuick = 'holding';
-      else if (zoVal === 'unsynced' && !qVal && stVal === 'all' && agVal === 'all') activeQuick = 'unsynced';
-      else if (qVal === 'studiflats' && stVal === 'all' && agVal === 'all' && zoVal === 'all') activeQuick = 'studiflats';
-      else if (agVal === '__agents_only__' && !qVal && stVal === 'all' && zoVal === 'all') activeQuick = 'agents';
-
       if (dealsQuickBar) {
         dealsQuickBar.querySelectorAll('.deal-quick-pill').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.quick === activeQuick);
+          btn.classList.toggle('active', btn.dataset.quick === activeDealQuick);
         });
       }
     }
 
     function renderDealsMonthStrip() {
       if (!dealsMonthStrip) return;
+      const period = dealsFilterPeriod ? dealsFilterPeriod.value : 'all';
       const byMonth = {};
       allDeals.forEach(d => {
         if (d.status === 'cancelled') return;
+        if (!matchesDealPeriod(d.month, period)) return;
         const m = d.month || 'Unknown';
         if (!byMonth[m]) byMonth[m] = { collected: 0, pending: 0, total: 0, count: 0 };
         byMonth[m].collected += Number(d.receivedAmountEUR) || 0;
@@ -4275,14 +4229,13 @@
 
       const months = Object.keys(byMonth).sort().reverse();
       if (months.length === 0) {
-        dealsMonthStrip.innerHTML = '<span style="font-size:12.5px; color:var(--ink-3);">No monthly data yet. Click "+ New Deal" to add your first entry.</span>';
+        dealsMonthStrip.innerHTML = '<span style="font-size:12.5px; color:var(--ink-3);">No monthly data in this period.</span>';
         return;
       }
 
-      const activeMonth = dealsFilterMonth.value;
       dealsMonthStrip.innerHTML = months.map(m => {
         const s = byMonth[m];
-        const isActive = activeMonth === m;
+        const isActive = selectedDealMonth === m;
         return `
           <button type="button" class="deal-month-chip ${isActive ? 'active' : ''}" data-month="${escapeHtml(m)}">
             <div class="deal-month-chip-label">
@@ -4300,7 +4253,7 @@
       dealsMonthStrip.querySelectorAll('.deal-month-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           const m = btn.dataset.month;
-          dealsFilterMonth.value = (dealsFilterMonth.value === m) ? 'all' : m;
+          selectedDealMonth = (selectedDealMonth === m) ? 'all' : m;
           renderDealsDashboard();
         });
       });
@@ -4336,16 +4289,25 @@
         dealsCountBadge.textContent = `${filtered.length} Deal${filtered.length === 1 ? '' : 's'}`;
       }
       if (dealsTableMeta) {
-        dealsTableMeta.textContent = `Showing ${filtered.length} of ${allDeals.length} deal${allDeals.length === 1 ? '' : 's'}`;
+        const monthTag = selectedDealMonth !== 'all' ? ` · ${formatMonthFull(selectedDealMonth)}` : '';
+        dealsTableMeta.textContent = `Showing ${filtered.length} of ${allDeals.length} deal${allDeals.length === 1 ? '' : 's'}${monthTag}`;
+      }
+      if (btnBulkZohoSync) {
+        const unsyncedVisible = activeNonCancelled.filter(d => !d.zohoSynced);
+        if (unsyncedVisible.length > 0) {
+          btnBulkZohoSync.style.display = 'inline-flex';
+          btnBulkZohoSync.textContent = `✓ Mark ${unsyncedVisible.length} Synced to Zoho`;
+        } else {
+          btnBulkZohoSync.style.display = 'none';
+        }
       }
       if (btnClearDealFilters) {
         const hasActiveFilter = Boolean(
           (dealsSearchInput.value || '').trim() ||
           (dealsFilterPeriod && dealsFilterPeriod.value !== 'all') ||
-          dealsFilterMonth.value !== 'all' ||
-          dealsFilterStatus.value !== 'all' ||
+          selectedDealMonth !== 'all' ||
+          activeDealQuick !== 'all' ||
           dealsFilterAgent.value !== 'all' ||
-          dealsFilterZoho.value !== 'all' ||
           (dealsSortBy && dealsSortBy.value !== 'month_desc')
         );
         btnClearDealFilters.style.display = hasActiveFilter ? 'inline-flex' : 'none';
@@ -4569,8 +4531,8 @@
         dealModalSub.textContent = 'Log client fee, pending due, holding condition, or agent split.';
         btnSubmitDeal.textContent = 'Save Deal →';
         if (btnDeleteDealFromModal) btnDeleteDealFromModal.style.display = 'none';
-        const defaultMonth = (dealsFilterMonth.value && dealsFilterMonth.value !== 'all')
-          ? dealsFilterMonth.value
+        const defaultMonth = (selectedDealMonth && selectedDealMonth !== 'all')
+          ? selectedDealMonth
           : new Date().toISOString().slice(0, 7);
         dealFieldMonth.value = defaultMonth;
         dealFieldStatus.value = 'paid';
@@ -4673,12 +4635,11 @@
     // WhatsApp Summary Builder
     function buildWhatsAppSummaryText() {
       const filtered = getFilteredDeals().filter(d => d.status !== 'cancelled');
-      const monthVal = dealsFilterMonth.value;
-      const statusVal = dealsFilterStatus.value;
+      const monthVal = selectedDealMonth;
 
       const heading = monthVal !== 'all'
         ? `*DieFuture Deals — ${formatMonthFull(monthVal)}*`
-        : (statusVal === 'unpaid_all' ? `*DieFuture Pending & Holding Dues (All Months)*` : `*DieFuture Deals Summary (All Filtered)*`);
+        : (activeDealQuick === 'pending' ? `*DieFuture Pending Dues (All Months)*` : `*DieFuture Deals Summary*`);
 
       const lines = [heading, ''];
 
@@ -4802,7 +4763,7 @@
       const blob = new Blob([[headers.join(','), ...csvRows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const suffix = dealsFilterMonth.value !== 'all' ? dealsFilterMonth.value : 'all';
+      const suffix = selectedDealMonth !== 'all' ? selectedDealMonth : (dealsFilterPeriod && dealsFilterPeriod.value !== 'all' ? dealsFilterPeriod.value : 'all');
       a.href = url;
       a.download = `diefuture_zoho_deals_${suffix}.csv`;
       document.body.appendChild(a);
@@ -4858,49 +4819,70 @@
     }
 
     if (btnShowAllMonths) {
-      btnShowAllMonths.addEventListener('click', resetAllDealFilters);
+      btnShowAllMonths.addEventListener('click', () => {
+        selectedDealMonth = 'all';
+        renderDealsDashboard();
+      });
     }
     if (kpiCardPending) {
       kpiCardPending.addEventListener('click', () => {
-        dealsFilterStatus.value = 'unpaid_all';
+        activeDealQuick = activeDealQuick === 'pending' ? 'all' : 'pending';
         renderDealsDashboard();
       });
     }
     if (kpiCardHolding) {
       kpiCardHolding.addEventListener('click', () => {
-        dealsFilterStatus.value = 'holding_all';
+        activeDealQuick = activeDealQuick === 'holding' ? 'all' : 'holding';
         renderDealsDashboard();
+      });
+    }
+
+    if (btnBulkZohoSync) {
+      btnBulkZohoSync.addEventListener('click', async () => {
+        const unsynced = getFilteredDeals().filter(d => d.status !== 'cancelled' && !d.zohoSynced);
+        if (unsynced.length === 0) return;
+        const scopeLabel = selectedDealMonth !== 'all' ? formatMonthFull(selectedDealMonth) : 'current view';
+        if (!confirm(`Mark ${unsynced.length} deal${unsynced.length === 1 ? '' : 's'} in ${scopeLabel} as Synced to Zoho Books?`)) return;
+        btnBulkZohoSync.disabled = true;
+        btnBulkZohoSync.textContent = 'Syncing...';
+        const apiBase = getApiBase();
+        try {
+          const res = await fetch(`${apiBase}/api/deals`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'bulk_zoho', ids: unsynced.map(d => d._id), zohoSynced: true })
+          });
+          if (res.ok) {
+            const idSet = new Set(unsynced.map(d => d._id));
+            allDeals.forEach(d => { if (idSet.has(d._id)) d.zohoSynced = true; });
+            renderDealsDashboard();
+            showDealsNotice(`✓ Marked ${unsynced.length} deal${unsynced.length === 1 ? '' : 's'} as synced to Zoho Books.`, 'success');
+          } else {
+            showDealsNotice('Bulk Zoho update failed.', 'error');
+          }
+        } catch (err) {
+          showDealsNotice('Network error: ' + err.message, 'error');
+        } finally {
+          btnBulkZohoSync.disabled = false;
+        }
       });
     }
 
     dealsSearchInput.addEventListener('input', renderDealsDashboard);
     if (dealsFilterPeriod) {
       dealsFilterPeriod.addEventListener('change', () => {
-        dealsFilterMonth.value = 'all';
+        selectedDealMonth = 'all';
         renderDealsDashboard();
       });
     }
-    dealsFilterMonth.addEventListener('change', renderDealsDashboard);
-    dealsFilterStatus.addEventListener('change', renderDealsDashboard);
     dealsFilterAgent.addEventListener('change', renderDealsDashboard);
-    dealsFilterZoho.addEventListener('change', renderDealsDashboard);
     if (dealsSortBy) dealsSortBy.addEventListener('change', renderDealsDashboard);
 
     if (dealsQuickBar) {
       dealsQuickBar.querySelectorAll('.deal-quick-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.quick;
-          dealsSearchInput.value = '';
-          if (dealsFilterPeriod) dealsFilterPeriod.value = 'all';
-          dealsFilterMonth.value = 'all';
-          dealsFilterStatus.value = 'all';
-          dealsFilterAgent.value = 'all';
-          dealsFilterZoho.value = 'all';
-          if (mode === 'pending') dealsFilterStatus.value = 'unpaid_all';
-          else if (mode === 'holding') dealsFilterStatus.value = 'holding_all';
-          else if (mode === 'unsynced') dealsFilterZoho.value = 'unsynced';
-          else if (mode === 'studiflats') dealsSearchInput.value = 'Studiflats';
-          else if (mode === 'agents') dealsFilterAgent.value = '__agents_only__';
+          activeDealQuick = (activeDealQuick === mode && mode !== 'all') ? 'all' : mode;
           renderDealsDashboard();
         });
       });
