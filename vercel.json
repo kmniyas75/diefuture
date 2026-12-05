@@ -22,6 +22,10 @@
       "destination": "/api/leads?id=:id"
     },
     {
+      "source": "/api/deals/:id",
+      "destination": "/api/deals?id=:id"
+    },
+    {
       "source": "/room",
       "destination": "/room.html"
     },

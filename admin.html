@@ -1125,6 +1125,230 @@
         font-size: 13px;
         margin-bottom: 18px;
       }
+      .deals-month-strip {
+        gap: 6px;
+      }
+      .deal-month-chip {
+        min-width: 112px;
+        padding: 8px 10px;
+      }
+      .deal-form-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ─── DEALS & RECEIVABLES LEDGER STYLES ─── */
+    .deals-month-strip-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .deals-month-strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .deals-month-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .deal-month-chip {
+      flex: 0 0 auto;
+      min-width: 126px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .deal-month-chip:hover {
+      border-color: #93C5FD;
+      background: #EFF6FF;
+    }
+    .deal-month-chip.active {
+      border-color: var(--royal);
+      background: #EFF6FF;
+      box-shadow: 0 0 0 2px rgba(0, 85, 255, 0.14);
+    }
+    .deal-month-chip-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .deal-month-chip-sum {
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #059669;
+      margin-top: 3px;
+    }
+    .deal-month-chip-sub {
+      font-size: 10.5px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+    .deal-month-chip-due {
+      color: #D97706;
+      font-weight: 700;
+    }
+    .deal-badge-pax {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      margin-left: 5px;
+    }
+    .deal-badge-partner {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #F5F3FF;
+      color: #6D28D9;
+      border: 1px solid #DDD6FE;
+      margin-top: 3px;
+    }
+    .deal-badge-split {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FED7AA;
+      margin-top: 3px;
+    }
+    .deal-badge-due {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      margin-top: 3px;
+    }
+    .deal-zoho-btn {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #64748B;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .deal-zoho-btn.synced {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+    .deal-zoho-btn:hover {
+      border-color: var(--royal);
+    }
+    .btn-quick-paid {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #A7F3D0;
+      background: #ECFDF5;
+      color: #047857;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+    .btn-quick-paid:hover {
+      background: #D1FAE5;
+    }
+    .btn-wa-summary {
+      background: #16A34A;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-wa-summary:hover {
+      background: #15803D;
+    }
+    .deal-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .deal-form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+    .deal-form-field input,
+    .deal-form-field select,
+    .deal-form-field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      font-family: var(--f-sans);
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #FFFFFF;
+      box-sizing: border-box;
+    }
+    .deal-form-field input:focus,
+    .deal-form-field select:focus,
+    .deal-form-field textarea:focus {
+      outline: none;
+      border-color: var(--royal);
+      box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+    }
+    .kpi-card.clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .kpi-card.clickable:hover {
+      transform: translateY(-1px);
+      border-color: var(--royal);
+    }
+    .tab-badge-due {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #FDE68A;
     }
   </style>
 </head>
@@ -1180,7 +1404,11 @@
       </button>
       <button class="admin-tab-btn" id="tabBtnRooms" type="button">
         <span class="tab-label-full">🏠 Verified Rooms &amp; StayforAll Importer</span>
-        <span class="tab-label-mob">🏠 Room Catalog</span>
+        <span class="tab-label-mob">🏠 Rooms</span>
+      </button>
+      <button class="admin-tab-btn" id="tabBtnDeals" type="button">
+        <span class="tab-label-full">💰 Deals &amp; Ledger <span id="tabDealsDueBadge" class="tab-badge-due" style="display:none;">0 due</span></span>
+        <span class="tab-label-mob">💰 Deals</span>
       </button>
     </div>
 
@@ -1346,6 +1574,308 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- PANEL 3: DEALS & RECEIVABLES LEDGER -->
+    <div id="panelDeals" style="display:none;">
+
+      <!-- Top Bar -->
+      <div class="rooms-management-bar">
+        <div class="rooms-mgmt-info">
+          <div class="rooms-mgmt-title">
+            <span>💰 Deals, Dues &amp; Commission Ledger</span>
+            <span id="dealsCountBadge" class="rooms-count-pill">0 Deals</span>
+          </div>
+          <p class="rooms-mgmt-sub">
+            Track monthly agency deals, pending receivables, visa/holding conditions, agent splits, and Zoho Books sync — with 1-click WhatsApp summaries.
+          </p>
+        </div>
+        <div class="rooms-mgmt-actions" style="flex-wrap:wrap;">
+          <button type="button" id="btnOpenAddDeal" class="btn-electric" style="display:inline-flex; align-items:center; gap:6px; padding:10px 18px; font-size:13.5px; font-weight:700; box-shadow:0 4px 14px rgba(0,85,255,0.25); cursor:pointer;">
+            <span style="font-size:16px;">+</span> Add Deal
+          </button>
+          <button type="button" id="btnCopyWaSummary" class="btn-wa-summary" style="display:inline-flex; align-items:center; gap:6px; padding:10px 16px; font-size:13px;">
+            💬 WhatsApp Summary
+          </button>
+          <button type="button" id="btnExportZohoCsv" class="btn-line" style="display:inline-flex; align-items:center; gap:6px; padding:10px 14px; font-size:13px; font-weight:600; cursor:pointer;">
+            📊 Zoho CSV ↓
+          </button>
+          <button type="button" id="btnSeedHistoryDeals" class="btn-line" style="display:inline-flex; align-items:center; gap:6px; padding:10px 14px; font-size:12.5px; font-weight:600; cursor:pointer;" title="Safely import June 2025 – Dec 2026 WhatsApp ledger (skips duplicates)">
+            📥 Import 2025–26 History
+          </button>
+        </div>
+      </div>
+
+      <!-- Notice Banner -->
+      <div id="dealsNoticeBanner" style="display:none; font-size:13px; font-weight:600; padding:12px 16px; border-radius:10px; margin-bottom:18px; box-shadow:0 2px 6px rgba(0,0,0,0.03);"></div>
+
+      <!-- KPI STAT CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">COLLECTED REVENUE</div>
+          <div class="kpi-num" id="kpiDealsCollected" style="color:#059669;">€0</div>
+          <div class="kpi-sub" id="kpiDealsCollectedSub">≈ ₹0 · 0 paid deals</div>
+        </div>
+        <div class="kpi-card clickable" id="kpiCardPending" title="Click to filter all unpaid &amp; pending deals">
+          <div class="kpi-label">PENDING / DUE RECEIVABLES</div>
+          <div class="kpi-num" id="kpiDealsPending" style="color:#DC2626;">€0</div>
+          <div class="kpi-sub" id="kpiDealsPendingSub">0 deals awaiting payment (click to view)</div>
+        </div>
+        <div class="kpi-card clickable" id="kpiCardHolding" title="Click to filter holding &amp; visa-pending deals">
+          <div class="kpi-label">HOLDING / VISA CONDITIONAL</div>
+          <div class="kpi-num" id="kpiDealsHolding" style="color:#4F46E5;">€0</div>
+          <div class="kpi-sub" id="kpiDealsHoldingSub">0 deals waiting on visa/contract</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">TOTAL DEAL VOLUME &amp; ZOHO</div>
+          <div class="kpi-num electric" id="kpiDealsTotal">€0</div>
+          <div class="kpi-sub" id="kpiDealsTotalSub">0/0 synced to Zoho · €0 agent split</div>
+        </div>
+      </div>
+
+      <!-- MONTHLY BREAKDOWN STRIP -->
+      <div class="deals-month-strip-wrap">
+        <div class="deals-month-strip-header">
+          <div>
+            <strong style="font-size:13.5px; color:var(--ink);">📅 Monthly Breakdown</strong>
+            <span style="font-size:12px; color:var(--ink-3); margin-left:8px;">Click any month to filter ledger &amp; generate its WhatsApp summary</span>
+          </div>
+          <button type="button" id="btnShowAllMonths" class="btn-line" style="padding:5px 12px; font-size:12px; cursor:pointer;">Show All Months</button>
+        </div>
+        <div class="deals-month-strip" id="dealsMonthStrip">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- CONTROLS: SEARCH & FILTERS -->
+      <div class="controls-bar">
+        <div class="controls-left">
+          <input type="text" id="dealsSearchInput" class="search-input" placeholder="Search client, city, partner, agent, notes..." />
+
+          <select id="dealsFilterMonth" class="filter-select">
+            <option value="all">All Months</option>
+          </select>
+
+          <select id="dealsFilterStatus" class="filter-select">
+            <option value="all">All Statuses</option>
+            <option value="unpaid_all">⚠️ All Unpaid / Pending / Holding</option>
+            <option value="paid">🟢 Paid</option>
+            <option value="partial">🟠 Partial Paid</option>
+            <option value="pending">🔴 Pending / Due</option>
+            <option value="holding">🔵 Holding</option>
+            <option value="visa_pending">🟣 Visa Pending</option>
+            <option value="cancelled">⚪ Cancelled</option>
+          </select>
+
+          <select id="dealsFilterAgent" class="filter-select">
+            <option value="all">All Agents</option>
+          </select>
+
+          <select id="dealsFilterZoho" class="filter-select">
+            <option value="all">Zoho: All</option>
+            <option value="unsynced">Zoho: Not Synced</option>
+            <option value="synced">Zoho: Synced ✓</option>
+          </select>
+        </div>
+
+        <div class="controls-right">
+          <button type="button" id="btnRefreshDeals" class="btn-line" style="padding:9px 14px; font-size:13px; cursor:pointer;">↻ Refresh</button>
+        </div>
+      </div>
+
+      <!-- DEALS TABLE -->
+      <div class="leads-table-wrap">
+        <div class="mobile-table-hint">← Swipe sideways to view amounts, Zoho sync &amp; actions →</div>
+        <table class="leads-table" id="dealsTable">
+          <thead>
+            <tr>
+              <th>MONTH &amp; DATES</th>
+              <th>CLIENT &amp; LOCATION</th>
+              <th>AGENT &amp; SPLIT</th>
+              <th>AMOUNTS (€)</th>
+              <th>STATUS</th>
+              <th>ZOHO BOOKS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="dealsTbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+
+        <div class="empty-state" id="emptyDealsState" style="display:none; padding:44px 20px; text-align:center;">
+          <div style="font-size:40px; margin-bottom:10px;">💰</div>
+          <h3>No Deals Found</h3>
+          <p style="margin-bottom:18px;">Add a new deal or import your June 2025 – December 2026 WhatsApp history.</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn-electric" id="btnEmptyAddDeal" style="padding:9px 18px; font-size:13px; font-weight:700; cursor:pointer;">+ Add Deal</button>
+            <button type="button" class="btn-line" id="btnEmptySeedDeals" style="padding:9px 18px; font-size:13px; font-weight:600; cursor:pointer;">📥 Import 2025–26 History</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DEAL CREATE / EDIT MODAL -->
+    <div id="dealModalOverlay" class="admin-modal-overlay" style="display:none;" aria-hidden="true" role="dialog">
+      <div class="admin-modal-backdrop" id="dealModalBackdrop"></div>
+      <div class="admin-modal-sheet" style="max-width:680px;">
+        <div class="admin-modal-header">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; background:#ECFDF5; border:1px solid #A7F3D0; display:flex; align-items:center; justify-content:center; font-size:20px;">💰</div>
+            <div>
+              <div class="admin-modal-title" id="dealModalTitle">Add New Deal Entry</div>
+              <p class="admin-modal-sub" id="dealModalSub">Log client fee, pending due, holding condition, or agent split.</p>
+            </div>
+          </div>
+          <button type="button" class="admin-modal-close" id="btnCloseDealModal" aria-label="Close deal modal">✕</button>
+        </div>
+
+        <form id="dealUpsertForm" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div class="admin-modal-body" style="padding:20px 24px; overflow-y:auto;">
+            <div class="deal-form-grid">
+              <div class="deal-form-field">
+                <label for="dealFieldMonth">Month (YYYY-MM) *</label>
+                <input type="month" id="dealFieldMonth" required />
+              </div>
+              <div class="deal-form-field">
+                <label for="dealFieldStatus">Deal Status *</label>
+                <select id="dealFieldStatus">
+                  <option value="paid">🟢 Paid (Full Collected)</option>
+                  <option value="partial">🟠 Partial Paid</option>
+                  <option value="pending">🔴 Pending / Due</option>
+                  <option value="holding">🔵 Holding (Contract / Confirmation)</option>
+                  <option value="visa_pending">🟣 Visa Pending</option>
+                  <option value="cancelled">⚪ Cancelled</option>
+                </select>
+              </div>
+
+              <div class="deal-form-field">
+                <label for="dealFieldClient">Client / Deal Name *</label>
+                <input type="text" id="dealFieldClient" placeholder="e.g. Thomas, Kevin &amp; Jijo Group" required />
+              </div>
+              <div class="deal-form-field">
+                <label for="dealFieldPax">People / Pax</label>
+                <input type="number" id="dealFieldPax" min="1" value="1" />
+              </div>
+
+              <div class="deal-form-field">
+                <label for="dealFieldCity">German City</label>
+                <input type="text" id="dealFieldCity" list="dealCityOptions" placeholder="e.g. Dortmund, Frankfurt, Leipzig" />
+                <datalist id="dealCityOptions">
+                  <option value="Dortmund"></option>
+                  <option value="Frankfurt"></option>
+                  <option value="Leipzig"></option>
+                  <option value="Nuremberg"></option>
+                  <option value="Berlin"></option>
+                  <option value="Halle"></option>
+                  <option value="Munich"></option>
+                  <option value="Stuttgart"></option>
+                  <option value="Aachen"></option>
+                  <option value="Bochum"></option>
+                  <option value="Münster"></option>
+                  <option value="Saarbrücken"></option>
+                  <option value="Reutlingen"></option>
+                  <option value="Chemnitz"></option>
+                  <option value="Heilbronn"></option>
+                  <option value="Herne"></option>
+                </datalist>
+              </div>
+              <div class="deal-form-field">
+                <label for="dealFieldPartner">Partner / Property</label>
+                <input type="text" id="dealFieldPartner" list="dealPartnerOptions" placeholder="e.g. Studiflats, Private, Sibylle" />
+                <datalist id="dealPartnerOptions">
+                  <option value="Studiflats"></option>
+                  <option value="Private"></option>
+                  <option value="Sibylle Apartment"></option>
+                  <option value="StayforAll"></option>
+                </datalist>
+              </div>
+
+              <div class="deal-form-field">
+                <label for="dealFieldAgent">Agent / Referrer</label>
+                <input type="text" id="dealFieldAgent" list="dealAgentOptions" placeholder="Direct, Asif, Ramees, Ajin..." value="Direct" />
+                <datalist id="dealAgentOptions">
+                  <option value="Direct"></option>
+                  <option value="Asif"></option>
+                  <option value="Ramees"></option>
+                  <option value="Ajin"></option>
+                  <option value="Jerry"></option>
+                  <option value="Noushad"></option>
+                  <option value="Arun / Nandhu"></option>
+                </datalist>
+              </div>
+              <div class="deal-form-field">
+                <label for="dealFieldAgentSplit">Agent Commission Split (€)</label>
+                <input type="number" id="dealFieldAgentSplit" min="0" step="0.01" value="0" placeholder="0" />
+              </div>
+
+              <div class="deal-form-field">
+                <label for="dealFieldTotal">Total Deal Fee (€) *</label>
+                <input type="number" id="dealFieldTotal" min="0" step="0.01" required placeholder="e.g. 200" />
+              </div>
+              <div class="deal-form-field">
+                <label for="dealFieldReceived">Received So Far (€)</label>
+                <input type="number" id="dealFieldReceived" min="0" step="0.01" placeholder="Auto-filled on Paid" />
+                <div id="dealPendingPreview" style="font-size:11.5px; font-weight:700; color:#64748B; margin-top:4px;">Pending balance: €0</div>
+              </div>
+
+              <div class="deal-form-field">
+                <label for="dealFieldMoveIn">Move-in Date / Label</label>
+                <input type="text" id="dealFieldMoveIn" placeholder="e.g. Nov 15, Jan 2027, Feb move-in" />
+              </div>
+              <div class="deal-form-field">
+                <label for="dealFieldDueDate">Payment Due / Visa Deadline</label>
+                <input type="text" id="dealFieldDueDate" placeholder="e.g. Dec 20, Saturday, Jan 20" />
+              </div>
+
+              <div class="deal-form-field" style="grid-column: span 2;">
+                <label for="dealFieldNotes">Notes &amp; Conditions</label>
+                <textarea id="dealFieldNotes" rows="2" placeholder="e.g. Holding till Jan 20 — cancel room if visa not received"></textarea>
+              </div>
+
+              <div class="deal-form-field" style="grid-column: span 2;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; margin-bottom:0;">
+                  <input type="checkbox" id="dealFieldZohoSynced" style="width:16px; height:16px;" />
+                  <span>Already recorded in Zoho Books</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-modal-footer">
+            <div style="font-size:12px; color:#64748B;" id="dealFormHint">Pending amount calculates automatically.</div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button type="button" class="btn-line" id="btnCancelDealModal" style="padding:9px 16px; font-size:13px; cursor:pointer;">Cancel</button>
+              <button type="submit" class="btn-electric" id="btnSubmitDeal" style="padding:10px 22px; font-size:13.5px; font-weight:700; cursor:pointer;">Save Deal →</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- WHATSAPP SUMMARY PREVIEW MODAL -->
+    <div id="waSummaryModalOverlay" class="admin-modal-overlay" style="display:none;" aria-hidden="true" role="dialog">
+      <div class="admin-modal-backdrop" id="waSummaryModalBackdrop"></div>
+      <div class="admin-modal-sheet" style="max-width:560px;">
+        <div class="admin-modal-header">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; border-radius:10px; background:#DCFCE7; border:1px solid #86EFAC; display:flex; align-items:center; justify-content:center; font-size:18px;">💬</div>
+            <div>
+              <div class="admin-modal-title">WhatsApp Summary Ready</div>
+              <p class="admin-modal-sub" id="waSummarySub">Copied to clipboard — ready to paste into your group.</p>
+            </div>
+          </div>
+          <button type="button" class="admin-modal-close" id="btnCloseWaModal" aria-label="Close modal">✕</button>
+        </div>
+        <div class="admin-modal-body" style="padding:18px 22px;">
+          <textarea id="waSummaryTextarea" rows="13" style="width:100%; font-family:var(--f-mono); font-size:12.5px; line-height:1.5; padding:12px; border-radius:10px; border:1px solid #CBD5E1; background:#F8FAFC; color:#0F172A; box-sizing:border-box;"></textarea>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-line" id="btnCopyWaAgain" style="padding:9px 16px; font-size:13px; font-weight:700; cursor:pointer;">📋 Copy Text</button>
+          <a id="btnOpenInWhatsApp" href="#" target="_blank" class="btn-wa-summary" style="padding:9px 18px; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Open in WhatsApp ↗</a>
+        </div>
+      </div>
     </div>
 
     <!-- ROOM LEAD CREATE & EDIT MODAL -->
@@ -1780,6 +2310,11 @@
         dashboardMain.style.display = 'block';
         logoutBtn.style.display = 'inline-block';
         fetchLeads();
+        fetchDeals();
+        const urlTab = new URLSearchParams(window.location.search).get('tab');
+        if (urlTab === 'deals' || urlTab === 'rooms') {
+          switchAdminTab(urlTab);
+        }
       } else {
         authGateSection.style.display = 'flex';
         dashboardMain.style.display = 'none';
@@ -2116,8 +2651,10 @@
 
     const tabBtnLeads = document.getElementById('tabBtnLeads');
     const tabBtnRooms = document.getElementById('tabBtnRooms');
+    const tabBtnDeals = document.getElementById('tabBtnDeals');
     const panelLeads = document.getElementById('panelLeads');
     const panelRooms = document.getElementById('panelRooms');
+    const panelDeals = document.getElementById('panelDeals');
 
     // Room Modal & Top Management Bar Elements
     const roomModalOverlay = document.getElementById('roomModalOverlay');
@@ -2576,24 +3113,31 @@
 
     // Tab Switcher
     function switchAdminTab(tab) {
+      [tabBtnLeads, tabBtnRooms, tabBtnDeals].forEach(b => b && b.classList.remove('active'));
+      if (panelLeads) panelLeads.style.display = 'none';
+      if (panelRooms) panelRooms.style.display = 'none';
+      if (panelDeals) panelDeals.style.display = 'none';
+
       if (tab === 'rooms') {
         tabBtnRooms.classList.add('active');
-        tabBtnLeads.classList.remove('active');
         panelRooms.style.display = 'block';
-        panelLeads.style.display = 'none';
         fetchExchangeRate();
         fetchAdminRooms();
+      } else if (tab === 'deals') {
+        tabBtnDeals.classList.add('active');
+        panelDeals.style.display = 'block';
+        fetchExchangeRate();
+        fetchDeals();
       } else {
         tabBtnLeads.classList.add('active');
-        tabBtnRooms.classList.remove('active');
         panelLeads.style.display = 'block';
-        panelRooms.style.display = 'none';
         fetchLeads();
       }
     }
 
     tabBtnLeads.addEventListener('click', () => switchAdminTab('leads'));
     tabBtnRooms.addEventListener('click', () => switchAdminTab('rooms'));
+    if (tabBtnDeals) tabBtnDeals.addEventListener('click', () => switchAdminTab('deals'));
 
     // --- Multiple Photos Manager Logic ---
     function renderAdminImgPreviews() {
@@ -3371,6 +3915,802 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       })[m]);
     }
+
+    // ─────────────────────────────────────────────────────────────
+    // DEALS & RECEIVABLES LEDGER CONTROLLER
+    // ─────────────────────────────────────────────────────────────
+
+    let allDeals = [];
+
+    const dealsCountBadge = document.getElementById('dealsCountBadge');
+    const tabDealsDueBadge = document.getElementById('tabDealsDueBadge');
+    const dealsNoticeBanner = document.getElementById('dealsNoticeBanner');
+    const dealsMonthStrip = document.getElementById('dealsMonthStrip');
+    const dealsTbody = document.getElementById('dealsTbody');
+    const emptyDealsState = document.getElementById('emptyDealsState');
+
+    const kpiDealsCollected = document.getElementById('kpiDealsCollected');
+    const kpiDealsCollectedSub = document.getElementById('kpiDealsCollectedSub');
+    const kpiDealsPending = document.getElementById('kpiDealsPending');
+    const kpiDealsPendingSub = document.getElementById('kpiDealsPendingSub');
+    const kpiDealsHolding = document.getElementById('kpiDealsHolding');
+    const kpiDealsHoldingSub = document.getElementById('kpiDealsHoldingSub');
+    const kpiDealsTotal = document.getElementById('kpiDealsTotal');
+    const kpiDealsTotalSub = document.getElementById('kpiDealsTotalSub');
+    const kpiCardPending = document.getElementById('kpiCardPending');
+    const kpiCardHolding = document.getElementById('kpiCardHolding');
+
+    const dealsSearchInput = document.getElementById('dealsSearchInput');
+    const dealsFilterMonth = document.getElementById('dealsFilterMonth');
+    const dealsFilterStatus = document.getElementById('dealsFilterStatus');
+    const dealsFilterAgent = document.getElementById('dealsFilterAgent');
+    const dealsFilterZoho = document.getElementById('dealsFilterZoho');
+    const btnShowAllMonths = document.getElementById('btnShowAllMonths');
+    const btnRefreshDeals = document.getElementById('btnRefreshDeals');
+    const btnOpenAddDeal = document.getElementById('btnOpenAddDeal');
+    const btnEmptyAddDeal = document.getElementById('btnEmptyAddDeal');
+    const btnSeedHistoryDeals = document.getElementById('btnSeedHistoryDeals');
+    const btnEmptySeedDeals = document.getElementById('btnEmptySeedDeals');
+    const btnCopyWaSummary = document.getElementById('btnCopyWaSummary');
+    const btnExportZohoCsv = document.getElementById('btnExportZohoCsv');
+
+    // Deal Modal Elements
+    const dealModalOverlay = document.getElementById('dealModalOverlay');
+    const dealModalBackdrop = document.getElementById('dealModalBackdrop');
+    const btnCloseDealModal = document.getElementById('btnCloseDealModal');
+    const btnCancelDealModal = document.getElementById('btnCancelDealModal');
+    const dealModalTitle = document.getElementById('dealModalTitle');
+    const dealModalSub = document.getElementById('dealModalSub');
+    const dealUpsertForm = document.getElementById('dealUpsertForm');
+    const btnSubmitDeal = document.getElementById('btnSubmitDeal');
+    const dealFieldMonth = document.getElementById('dealFieldMonth');
+    const dealFieldStatus = document.getElementById('dealFieldStatus');
+    const dealFieldClient = document.getElementById('dealFieldClient');
+    const dealFieldPax = document.getElementById('dealFieldPax');
+    const dealFieldCity = document.getElementById('dealFieldCity');
+    const dealFieldPartner = document.getElementById('dealFieldPartner');
+    const dealFieldAgent = document.getElementById('dealFieldAgent');
+    const dealFieldAgentSplit = document.getElementById('dealFieldAgentSplit');
+    const dealFieldTotal = document.getElementById('dealFieldTotal');
+    const dealFieldReceived = document.getElementById('dealFieldReceived');
+    const dealPendingPreview = document.getElementById('dealPendingPreview');
+    const dealFieldMoveIn = document.getElementById('dealFieldMoveIn');
+    const dealFieldDueDate = document.getElementById('dealFieldDueDate');
+    const dealFieldNotes = document.getElementById('dealFieldNotes');
+    const dealFieldZohoSynced = document.getElementById('dealFieldZohoSynced');
+
+    // WhatsApp Summary Modal Elements
+    const waSummaryModalOverlay = document.getElementById('waSummaryModalOverlay');
+    const waSummaryModalBackdrop = document.getElementById('waSummaryModalBackdrop');
+    const btnCloseWaModal = document.getElementById('btnCloseWaModal');
+    const waSummaryTextarea = document.getElementById('waSummaryTextarea');
+    const waSummarySub = document.getElementById('waSummarySub');
+    const btnCopyWaAgain = document.getElementById('btnCopyWaAgain');
+    const btnOpenInWhatsApp = document.getElementById('btnOpenInWhatsApp');
+
+    function formatMonthLabel(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || 'Unknown';
+      const [y, m] = ym.split('-').map(Number);
+      const dt = new Date(y, m - 1, 1);
+      return dt.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    }
+
+    function formatMonthFull(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || 'All Months';
+      const [y, m] = ym.split('-').map(Number);
+      const dt = new Date(y, m - 1, 1);
+      return dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    }
+
+    function formatEur(n) {
+      const val = Math.round((Number(n) || 0) * 100) / 100;
+      return '€' + val.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function showDealsNotice(msg, type = 'success') {
+      if (!dealsNoticeBanner) return;
+      dealsNoticeBanner.style.display = 'block';
+      dealsNoticeBanner.textContent = msg;
+      if (type === 'error') {
+        dealsNoticeBanner.style.background = '#FEF2F2';
+        dealsNoticeBanner.style.color = '#B91C1C';
+        dealsNoticeBanner.style.border = '1px solid #FECACA';
+      } else if (type === 'info') {
+        dealsNoticeBanner.style.background = '#EFF6FF';
+        dealsNoticeBanner.style.color = '#1D4ED8';
+        dealsNoticeBanner.style.border = '1px solid #BFDBFE';
+      } else {
+        dealsNoticeBanner.style.background = '#ECFDF5';
+        dealsNoticeBanner.style.color = '#065F46';
+        dealsNoticeBanner.style.border = '1px solid #A7F3D0';
+      }
+      clearTimeout(dealsNoticeBanner._timer);
+      dealsNoticeBanner._timer = setTimeout(() => {
+        dealsNoticeBanner.style.display = 'none';
+      }, 6000);
+    }
+
+    async function fetchDeals() {
+      const apiBase = getApiBase();
+      try {
+        const res = await fetch(`${apiBase}/api/deals`);
+        if (!res.ok) return;
+        const data = await res.json();
+        allDeals = data.deals || [];
+        populateDealsFilters();
+        renderDealsDashboard();
+      } catch (err) {
+        console.warn('Fetch deals error:', err);
+      }
+    }
+
+    function populateDealsFilters() {
+      const prevMonth = dealsFilterMonth.value || 'all';
+      const prevAgent = dealsFilterAgent.value || 'all';
+
+      const months = [...new Set(allDeals.map(d => d.month).filter(Boolean))].sort().reverse();
+      dealsFilterMonth.innerHTML = '<option value="all">All Months (' + months.length + ')</option>';
+      months.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = formatMonthFull(m);
+        dealsFilterMonth.appendChild(opt);
+      });
+      if ([...dealsFilterMonth.options].some(o => o.value === prevMonth)) {
+        dealsFilterMonth.value = prevMonth;
+      }
+
+      const agents = [...new Set(allDeals.map(d => (d.agent || 'Direct').trim()).filter(Boolean))].sort();
+      dealsFilterAgent.innerHTML = '<option value="all">All Agents</option>';
+      agents.forEach(a => {
+        const opt = document.createElement('option');
+        opt.value = a;
+        opt.textContent = a;
+        dealsFilterAgent.appendChild(opt);
+      });
+      if ([...dealsFilterAgent.options].some(o => o.value === prevAgent)) {
+        dealsFilterAgent.value = prevAgent;
+      }
+    }
+
+    function getFilteredDeals() {
+      const q = (dealsSearchInput.value || '').toLowerCase().trim();
+      const month = dealsFilterMonth.value;
+      const st = dealsFilterStatus.value;
+      const agent = dealsFilterAgent.value;
+      const zoho = dealsFilterZoho.value;
+
+      return allDeals.filter(d => {
+        if (month !== 'all' && d.month !== month) return false;
+        if (st === 'unpaid_all') {
+          if (d.status === 'paid' || d.status === 'cancelled') return false;
+        } else if (st !== 'all' && d.status !== st) {
+          return false;
+        }
+        if (agent !== 'all' && (d.agent || 'Direct').toLowerCase() !== agent.toLowerCase()) return false;
+        if (zoho === 'synced' && !d.zohoSynced) return false;
+        if (zoho === 'unsynced' && d.zohoSynced) return false;
+
+        if (q) {
+          const hay = [
+            d.clientName, d.city, d.partner, d.agent, d.notes, d.moveInDate, d.dueDate, d.month
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderDealsMonthStrip() {
+      if (!dealsMonthStrip) return;
+      const byMonth = {};
+      allDeals.forEach(d => {
+        if (d.status === 'cancelled') return;
+        const m = d.month || 'Unknown';
+        if (!byMonth[m]) byMonth[m] = { collected: 0, pending: 0, total: 0, count: 0 };
+        byMonth[m].collected += Number(d.receivedAmountEUR) || 0;
+        byMonth[m].pending += Number(d.pendingAmountEUR) || 0;
+        byMonth[m].total += Number(d.totalAmountEUR) || 0;
+        byMonth[m].count += 1;
+      });
+
+      const months = Object.keys(byMonth).sort().reverse();
+      if (months.length === 0) {
+        dealsMonthStrip.innerHTML = '<span style="font-size:12.5px; color:var(--ink-3);">No monthly data yet. Click "Import 2025–26 History" or "+ Add Deal".</span>';
+        return;
+      }
+
+      const activeMonth = dealsFilterMonth.value;
+      dealsMonthStrip.innerHTML = months.map(m => {
+        const s = byMonth[m];
+        const isActive = activeMonth === m;
+        return `
+          <button type="button" class="deal-month-chip ${isActive ? 'active' : ''}" data-month="${escapeHtml(m)}">
+            <div class="deal-month-chip-label">
+              <span>${escapeHtml(formatMonthLabel(m))}</span>
+              <span style="font-size:10px; color:#64748B;">${s.count}</span>
+            </div>
+            <div class="deal-month-chip-sum">${formatEur(s.collected)}</div>
+            <div class="deal-month-chip-sub">
+              ${s.pending > 0 ? `<span class="deal-month-chip-due">Due ${formatEur(s.pending)}</span>` : `Total ${formatEur(s.total)}`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      dealsMonthStrip.querySelectorAll('.deal-month-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.month;
+          dealsFilterMonth.value = (dealsFilterMonth.value === m) ? 'all' : m;
+          renderDealsDashboard();
+        });
+      });
+    }
+
+    function renderDealsDashboard() {
+      // Global unpaid badge on tab
+      const globalUnpaidDeals = allDeals.filter(d => d.status !== 'paid' && d.status !== 'cancelled' && (Number(d.pendingAmountEUR) || 0) > 0);
+      const globalUnpaidSum = globalUnpaidDeals.reduce((acc, d) => acc + (Number(d.pendingAmountEUR) || 0), 0);
+      if (tabDealsDueBadge) {
+        if (globalUnpaidSum > 0) {
+          tabDealsDueBadge.style.display = 'inline-block';
+          tabDealsDueBadge.textContent = `${formatEur(globalUnpaidSum)} due`;
+        } else {
+          tabDealsDueBadge.style.display = 'none';
+        }
+      }
+
+      const filtered = getFilteredDeals();
+      const activeNonCancelled = filtered.filter(d => d.status !== 'cancelled');
+
+      const collectedSum = activeNonCancelled.reduce((acc, d) => acc + (Number(d.receivedAmountEUR) || 0), 0);
+      const pendingPureDeals = activeNonCancelled.filter(d => (d.status === 'pending' || d.status === 'partial') && (Number(d.pendingAmountEUR) || 0) > 0);
+      const pendingPureSum = pendingPureDeals.reduce((acc, d) => acc + (Number(d.pendingAmountEUR) || 0), 0);
+      const holdingDeals = activeNonCancelled.filter(d => d.status === 'holding' || d.status === 'visa_pending');
+      const holdingSum = holdingDeals.reduce((acc, d) => acc + (Number(d.pendingAmountEUR) || 0), 0);
+      const totalVolume = activeNonCancelled.reduce((acc, d) => acc + (Number(d.totalAmountEUR) || 0), 0);
+      const agentSplitSum = activeNonCancelled.reduce((acc, d) => acc + (Number(d.agentSplitEUR) || 0), 0);
+      const zohoSyncedCount = activeNonCancelled.filter(d => d.zohoSynced).length;
+      const paidCount = activeNonCancelled.filter(d => d.status === 'paid').length;
+
+      if (dealsCountBadge) {
+        dealsCountBadge.textContent = `${filtered.length} Deal${filtered.length === 1 ? '' : 's'}`;
+      }
+
+      const inrApprox = Math.round(collectedSum * (adminEurRate || 108.5));
+      kpiDealsCollected.textContent = formatEur(collectedSum);
+      kpiDealsCollectedSub.textContent = `≈ ₹${inrApprox.toLocaleString('en-IN')} · ${paidCount} paid deals`;
+
+      kpiDealsPending.textContent = formatEur(pendingPureSum);
+      kpiDealsPendingSub.textContent = `${pendingPureDeals.length} deal${pendingPureDeals.length === 1 ? '' : 's'} due (click to filter)`;
+
+      kpiDealsHolding.textContent = formatEur(holdingSum);
+      kpiDealsHoldingSub.textContent = `${holdingDeals.length} holding / visa-pending deal${holdingDeals.length === 1 ? '' : 's'}`;
+
+      kpiDealsTotal.textContent = formatEur(totalVolume);
+      kpiDealsTotalSub.textContent = `${zohoSyncedCount}/${activeNonCancelled.length} in Zoho · ${formatEur(agentSplitSum)} agent split`;
+
+      renderDealsMonthStrip();
+      renderDealsTable(filtered);
+    }
+
+    function renderDealsTable(deals) {
+      dealsTbody.innerHTML = '';
+
+      if (deals.length === 0) {
+        emptyDealsState.style.display = 'block';
+        return;
+      }
+      emptyDealsState.style.display = 'none';
+
+      deals.forEach(d => {
+        const tr = document.createElement('tr');
+        const total = Number(d.totalAmountEUR) || 0;
+        const received = Number(d.receivedAmountEUR) || 0;
+        const pending = d.status === 'cancelled' ? 0 : Math.max(0, total - received);
+        const split = Number(d.agentSplitEUR) || 0;
+        const isUnpaid = d.status !== 'paid' && d.status !== 'cancelled' && pending > 0;
+
+        tr.innerHTML = `
+          <td style="white-space:nowrap;">
+            <span class="ref-badge">${escapeHtml(formatMonthLabel(d.month))}</span>
+            ${d.moveInDate ? `<div style="font-size:11.5px; color:var(--ink-3); margin-top:4px;">Move-in: <strong>${escapeHtml(d.moveInDate)}</strong></div>` : ''}
+            ${d.dueDate ? `<div><span class="deal-badge-due">⏰ Due: ${escapeHtml(d.dueDate)}</span></div>` : ''}
+          </td>
+          <td>
+            <div class="applicant-info">
+              <div>
+                <strong>${escapeHtml(d.clientName || 'Untitled Deal')}</strong>
+                ${(Number(d.pax) || 1) > 1 ? `<span class="deal-badge-pax">${Number(d.pax)} pax</span>` : ''}
+              </div>
+              ${d.city ? `<span style="font-size:12px; color:var(--ink-2);">📍 ${escapeHtml(d.city)}</span>` : ''}
+              ${d.partner ? `<div><span class="deal-badge-partner">🏢 ${escapeHtml(d.partner)}</span></div>` : ''}
+              ${d.notes ? `<span style="font-size:11.5px; color:#64748B; max-width:260px; white-space:normal; line-height:1.35; margin-top:2px;">${escapeHtml(d.notes)}</span>` : ''}
+            </div>
+          </td>
+          <td style="white-space:nowrap;">
+            <strong>${escapeHtml(d.agent || 'Direct')}</strong>
+            ${split > 0 ? `<div><span class="deal-badge-split">Split: ${formatEur(split)}</span></div>` : ''}
+          </td>
+          <td style="white-space:nowrap; font-family:var(--f-mono);">
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">Total: ${formatEur(total)}</div>
+            <div style="font-size:12px; color:#059669; font-weight:600;">Paid: ${formatEur(received)}</div>
+            ${pending > 0 ? `<div style="font-size:12px; color:#DC2626; font-weight:700;">Due: ${formatEur(pending)}</div>` : ''}
+            ${isUnpaid ? `<button type="button" class="btn-quick-paid" data-id="${d._id}">✓ Mark Paid</button>` : ''}
+          </td>
+          <td>
+            <select class="status-select deal-status-select" data-id="${d._id}">
+              <option value="paid" ${d.status === 'paid' ? 'selected' : ''}>🟢 Paid</option>
+              <option value="partial" ${d.status === 'partial' ? 'selected' : ''}>🟠 Partial</option>
+              <option value="pending" ${d.status === 'pending' ? 'selected' : ''}>🔴 Pending / Due</option>
+              <option value="holding" ${d.status === 'holding' ? 'selected' : ''}>🔵 Holding</option>
+              <option value="visa_pending" ${d.status === 'visa_pending' ? 'selected' : ''}>🟣 Visa Pending</option>
+              <option value="cancelled" ${d.status === 'cancelled' ? 'selected' : ''}>⚪ Cancelled</option>
+            </select>
+          </td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="deal-zoho-btn ${d.zohoSynced ? 'synced' : ''}" data-id="${d._id}" data-synced="${d.zohoSynced ? '1' : '0'}">
+              ${d.zohoSynced ? '✓ In Zoho' : '○ Not Synced'}
+            </button>
+          </td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-line btn-edit-deal" data-id="${d._id}" style="padding:5px 10px; font-size:12px; cursor:pointer; margin-right:4px;">✏️ Edit</button>
+            <button type="button" class="btn-action-del btn-del-deal" data-id="${d._id}" title="Delete deal">🗑️</button>
+          </td>
+        `;
+        dealsTbody.appendChild(tr);
+      });
+
+      // Quick Mark Paid
+      dealsTbody.querySelectorAll('.btn-quick-paid').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const target = allDeals.find(x => x._id === id);
+          if (!target) return;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          await patchDeal(id, { status: 'paid', receivedAmountEUR: target.totalAmountEUR });
+        });
+      });
+
+      // Inline Status Change
+      dealsTbody.querySelectorAll('.deal-status-select').forEach(sel => {
+        sel.addEventListener('change', async (e) => {
+          const id = e.target.dataset.id;
+          const newStatus = e.target.value;
+          const target = allDeals.find(x => x._id === id);
+          const payload = { status: newStatus };
+          if (newStatus === 'paid' && target) {
+            payload.receivedAmountEUR = target.totalAmountEUR;
+          } else if (newStatus === 'pending' && target && target.receivedAmountEUR === target.totalAmountEUR) {
+            payload.receivedAmountEUR = 0;
+          }
+          await patchDeal(id, payload);
+        });
+      });
+
+      // Zoho Sync Toggle
+      dealsTbody.querySelectorAll('.deal-zoho-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const currentlySynced = btn.dataset.synced === '1';
+          await patchDeal(id, { zohoSynced: !currentlySynced });
+        });
+      });
+
+      // Edit Modal
+      dealsTbody.querySelectorAll('.btn-edit-deal').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = allDeals.find(x => x._id === btn.dataset.id);
+          if (target) openDealModal('edit', target);
+        });
+      });
+
+      // Delete
+      dealsTbody.querySelectorAll('.btn-del-deal').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const target = allDeals.find(x => x._id === id);
+          if (!confirm(`Delete deal "${target?.clientName || 'this entry'}" (${formatEur(target?.totalAmountEUR || 0)})?`)) return;
+          const apiBase = getApiBase();
+          try {
+            const res = await fetch(`${apiBase}/api/deals?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+            if (res.ok) {
+              allDeals = allDeals.filter(x => x._id !== id);
+              populateDealsFilters();
+              renderDealsDashboard();
+              showDealsNotice('Deal deleted from MongoDB.', 'info');
+            }
+          } catch (err) {
+            showDealsNotice('Delete failed: ' + err.message, 'error');
+          }
+        });
+      });
+    }
+
+    async function patchDeal(id, payload) {
+      const apiBase = getApiBase();
+      try {
+        const res = await fetch(`${apiBase}/api/deals?id=${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.deal) {
+            const idx = allDeals.findIndex(x => x._id === id);
+            if (idx !== -1) allDeals[idx] = data.deal;
+          }
+          populateDealsFilters();
+          renderDealsDashboard();
+        } else {
+          const err = await res.json().catch(() => ({}));
+          showDealsNotice(err.error || 'Failed to update deal.', 'error');
+        }
+      } catch (err) {
+        showDealsNotice('Network error: ' + err.message, 'error');
+      }
+    }
+
+    // Deal Modal Open / Close / Preview
+    function updateDealPendingPreview() {
+      const total = Number(dealFieldTotal.value) || 0;
+      const status = dealFieldStatus.value;
+      const received = Number(dealFieldReceived.value) || 0;
+      const pending = status === 'cancelled' ? 0 : Math.max(0, total - received);
+      dealPendingPreview.textContent = pending > 0
+        ? `Pending balance: ${formatEur(pending)}`
+        : (status === 'cancelled' ? 'Cancelled (€0 due)' : 'Fully settled (€0 pending)');
+      dealPendingPreview.style.color = pending > 0 ? '#DC2626' : '#059669';
+    }
+
+    function openDealModal(mode = 'create', deal = null) {
+      dealUpsertForm.reset();
+      if (mode === 'edit' && deal) {
+        dealUpsertForm.dataset.editingId = deal._id;
+        dealModalTitle.textContent = `Edit Deal — ${deal.clientName}`;
+        dealModalSub.textContent = `Update payment received, pending balance, status, or Zoho sync.`;
+        btnSubmitDeal.textContent = 'Save Changes →';
+        dealFieldMonth.value = deal.month || new Date().toISOString().slice(0, 7);
+        dealFieldStatus.value = deal.status || 'paid';
+        dealFieldClient.value = deal.clientName || '';
+        dealFieldPax.value = deal.pax || 1;
+        dealFieldCity.value = deal.city || '';
+        dealFieldPartner.value = deal.partner || '';
+        dealFieldAgent.value = deal.agent || 'Direct';
+        dealFieldAgentSplit.value = deal.agentSplitEUR || 0;
+        dealFieldTotal.value = deal.totalAmountEUR ?? '';
+        dealFieldReceived.value = deal.receivedAmountEUR ?? 0;
+        dealFieldMoveIn.value = deal.moveInDate || '';
+        dealFieldDueDate.value = deal.dueDate || '';
+        dealFieldNotes.value = deal.notes || '';
+        dealFieldZohoSynced.checked = Boolean(deal.zohoSynced);
+      } else {
+        delete dealUpsertForm.dataset.editingId;
+        dealModalTitle.textContent = 'Add New Deal Entry';
+        dealModalSub.textContent = 'Log client fee, pending due, holding condition, or agent split.';
+        btnSubmitDeal.textContent = 'Save Deal →';
+        const defaultMonth = (dealsFilterMonth.value && dealsFilterMonth.value !== 'all')
+          ? dealsFilterMonth.value
+          : new Date().toISOString().slice(0, 7);
+        dealFieldMonth.value = defaultMonth;
+        dealFieldStatus.value = 'paid';
+        dealFieldPax.value = 1;
+        dealFieldAgent.value = 'Direct';
+        dealFieldAgentSplit.value = 0;
+        dealFieldReceived.value = '';
+        dealFieldZohoSynced.checked = false;
+      }
+
+      updateDealPendingPreview();
+      dealModalOverlay.style.display = 'flex';
+      dealModalOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => dealModalOverlay.classList.add('open'));
+      setTimeout(() => dealFieldClient.focus(), 100);
+    }
+
+    function closeDealModal() {
+      dealModalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      dealModalOverlay.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        if (!dealModalOverlay.classList.contains('open')) dealModalOverlay.style.display = 'none';
+      }, 220);
+    }
+
+    dealFieldStatus.addEventListener('change', () => {
+      const total = Number(dealFieldTotal.value) || 0;
+      if (dealFieldStatus.value === 'paid') {
+        dealFieldReceived.value = total;
+      } else if ((dealFieldStatus.value === 'pending' || dealFieldStatus.value === 'holding' || dealFieldStatus.value === 'visa_pending') && Number(dealFieldReceived.value) === total) {
+        dealFieldReceived.value = 0;
+      }
+      updateDealPendingPreview();
+    });
+
+    dealFieldTotal.addEventListener('input', () => {
+      if (dealFieldStatus.value === 'paid') {
+        dealFieldReceived.value = dealFieldTotal.value;
+      }
+      updateDealPendingPreview();
+    });
+
+    dealFieldReceived.addEventListener('input', updateDealPendingPreview);
+
+    dealUpsertForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editingId = dealUpsertForm.dataset.editingId;
+      const totalVal = Number(dealFieldTotal.value) || 0;
+      const statusVal = dealFieldStatus.value;
+      const receivedVal = dealFieldReceived.value === ''
+        ? (statusVal === 'paid' ? totalVal : 0)
+        : (Number(dealFieldReceived.value) || 0);
+
+      const payload = {
+        month: dealFieldMonth.value,
+        status: statusVal,
+        clientName: dealFieldClient.value.trim(),
+        pax: Number(dealFieldPax.value) || 1,
+        city: dealFieldCity.value.trim(),
+        partner: dealFieldPartner.value.trim(),
+        agent: dealFieldAgent.value.trim() || 'Direct',
+        agentSplitEUR: Number(dealFieldAgentSplit.value) || 0,
+        totalAmountEUR: totalVal,
+        receivedAmountEUR: receivedVal,
+        moveInDate: dealFieldMoveIn.value.trim(),
+        dueDate: dealFieldDueDate.value.trim(),
+        notes: dealFieldNotes.value.trim(),
+        zohoSynced: dealFieldZohoSynced.checked
+      };
+
+      btnSubmitDeal.disabled = true;
+      btnSubmitDeal.textContent = 'Saving...';
+      const apiBase = getApiBase();
+      try {
+        const url = editingId ? `${apiBase}/api/deals?id=${encodeURIComponent(editingId)}` : `${apiBase}/api/deals`;
+        const method = editingId ? 'PATCH' : 'POST';
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showDealsNotice(data.error || 'Could not save deal.', 'error');
+        } else {
+          closeDealModal();
+          await fetchDeals();
+          showDealsNotice(editingId ? `✓ Updated "${payload.clientName}"` : `✓ Added "${payload.clientName}" (${formatEur(totalVal)})`, 'success');
+        }
+      } catch (err) {
+        showDealsNotice('Network error: ' + err.message, 'error');
+      } finally {
+        btnSubmitDeal.disabled = false;
+        btnSubmitDeal.textContent = editingId ? 'Save Changes →' : 'Save Deal →';
+      }
+    });
+
+    // Seed 2025–2026 WhatsApp History
+    async function seedHistoricalDeals() {
+      const apiBase = getApiBase();
+      if (btnSeedHistoryDeals) {
+        btnSeedHistoryDeals.disabled = true;
+        btnSeedHistoryDeals.textContent = 'Importing...';
+      }
+      try {
+        const res = await fetch(`${apiBase}/api/deals`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'seed_history' })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          await fetchDeals();
+          showDealsNotice(`✓ ${data.message}`, 'success');
+        } else {
+          showDealsNotice(data.error || 'Import failed.', 'error');
+        }
+      } catch (err) {
+        showDealsNotice('Import failed: ' + err.message, 'error');
+      } finally {
+        if (btnSeedHistoryDeals) {
+          btnSeedHistoryDeals.disabled = false;
+          btnSeedHistoryDeals.textContent = '📥 Import 2025–26 History';
+        }
+      }
+    }
+
+    // WhatsApp Summary Builder
+    function buildWhatsAppSummaryText() {
+      const filtered = getFilteredDeals().filter(d => d.status !== 'cancelled');
+      const monthVal = dealsFilterMonth.value;
+      const statusVal = dealsFilterStatus.value;
+
+      const heading = monthVal !== 'all'
+        ? `*DieFuture Deals — ${formatMonthFull(monthVal)}*`
+        : (statusVal === 'unpaid_all' ? `*DieFuture Pending & Holding Dues (All Months)*` : `*DieFuture Deals Summary (All Filtered)*`);
+
+      const lines = [heading, ''];
+
+      const paidList = filtered.filter(d => d.status === 'paid');
+      const unpaidList = filtered.filter(d => d.status !== 'paid');
+
+      if (paidList.length > 0) {
+        lines.push('✅ *Collected:*');
+        paidList.forEach(d => {
+          const extras = [
+            d.city,
+            d.partner,
+            (d.agent && d.agent !== 'Direct') ? `Agent: ${d.agent}` : '',
+            d.agentSplitEUR > 0 ? `Split €${d.agentSplitEUR}` : '',
+            (Number(d.pax) || 1) > 1 ? `${d.pax} pax` : '',
+            d.moveInDate ? `Move-in: ${d.moveInDate}` : ''
+          ].filter(Boolean).join(' · ');
+          lines.push(`• ${d.clientName} — €${d.receivedAmountEUR}${extras ? ` (${extras})` : ''}`);
+        });
+        lines.push('');
+      }
+
+      if (unpaidList.length > 0) {
+        lines.push('⏳ *Pending / Holding / Visa:*');
+        unpaidList.forEach(d => {
+          const tagMap = {
+            partial: `Paid €${d.receivedAmountEUR} / Due €${d.pendingAmountEUR}`,
+            pending: `Due €${d.pendingAmountEUR}`,
+            holding: `Holding €${d.pendingAmountEUR}`,
+            visa_pending: `Visa Pending €${d.pendingAmountEUR}`
+          };
+          const tag = tagMap[d.status] || `Due €${d.pendingAmountEUR}`;
+          const extras = [
+            d.city,
+            d.partner,
+            (d.agent && d.agent !== 'Direct') ? `Agent: ${d.agent}` : '',
+            d.dueDate ? `Due: ${d.dueDate}` : '',
+            d.notes
+          ].filter(Boolean).join(' | ');
+          lines.push(`• ${d.clientName} — ${tag}${extras ? ` (${extras})` : ''}`);
+        });
+        lines.push('');
+      }
+
+      const collectedTotal = filtered.reduce((s, d) => s + (Number(d.receivedAmountEUR) || 0), 0);
+      const pendingTotal = filtered.reduce((s, d) => s + (Number(d.pendingAmountEUR) || 0), 0);
+      const grandTotal = filtered.reduce((s, d) => s + (Number(d.totalAmountEUR) || 0), 0);
+      const splitTotal = filtered.reduce((s, d) => s + (Number(d.agentSplitEUR) || 0), 0);
+
+      lines.push(`📊 *Totals (${filtered.length} deals):*`);
+      lines.push(`• Collected: *€${collectedTotal}*`);
+      if (pendingTotal > 0) lines.push(`• Pending / Holding: *€${pendingTotal}*`);
+      lines.push(`• Deal Volume: *€${grandTotal}*`);
+      if (splitTotal > 0) lines.push(`• Agent Split Payable: €${splitTotal}`);
+
+      return lines.join('\n');
+    }
+
+    function openWaSummaryModal() {
+      const text = buildWhatsAppSummaryText();
+      waSummaryTextarea.value = text;
+      btnOpenInWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          waSummarySub.textContent = '✓ Copied to clipboard — paste straight into your WhatsApp group!';
+        }).catch(() => {
+          waSummarySub.textContent = 'Click "Copy Text" or "Open in WhatsApp" below.';
+        });
+      }
+      waSummaryModalOverlay.style.display = 'flex';
+      waSummaryModalOverlay.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => waSummaryModalOverlay.classList.add('open'));
+    }
+
+    function closeWaSummaryModal() {
+      waSummaryModalOverlay.classList.remove('open');
+      waSummaryModalOverlay.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        if (!waSummaryModalOverlay.classList.contains('open')) waSummaryModalOverlay.style.display = 'none';
+      }, 220);
+    }
+
+    // Export Zoho Books–friendly CSV
+    function exportDealsZohoCsv() {
+      const rowsData = getFilteredDeals();
+      if (rowsData.length === 0) {
+        showDealsNotice('No deals in current view to export.', 'info');
+        return;
+      }
+      const headers = [
+        'Month', 'DealCode', 'Customer Name', 'Pax', 'City', 'Partner', 'Agent',
+        'Agent Split EUR', 'Total Fee EUR', 'Received EUR', 'Pending EUR',
+        'Status', 'Move-In Date', 'Due Date', 'Zoho Synced', 'Notes'
+      ];
+      const csvRows = rowsData.map(d => [
+        d.month || '',
+        d.dealCode || '',
+        `"${(d.clientName || '').replace(/"/g, '""')}"`,
+        d.pax || 1,
+        `"${(d.city || '').replace(/"/g, '""')}"`,
+        `"${(d.partner || '').replace(/"/g, '""')}"`,
+        `"${(d.agent || 'Direct').replace(/"/g, '""')}"`,
+        d.agentSplitEUR || 0,
+        d.totalAmountEUR || 0,
+        d.receivedAmountEUR || 0,
+        d.pendingAmountEUR || 0,
+        d.status || 'paid',
+        `"${(d.moveInDate || '').replace(/"/g, '""')}"`,
+        `"${(d.dueDate || '').replace(/"/g, '""')}"`,
+        d.zohoSynced ? 'Yes' : 'No',
+        `"${(d.notes || '').replace(/"/g, '""')}"`
+      ].join(','));
+
+      const blob = new Blob([[headers.join(','), ...csvRows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const suffix = dealsFilterMonth.value !== 'all' ? dealsFilterMonth.value : 'all';
+      a.href = url;
+      a.download = `diefuture_zoho_deals_${suffix}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Wire Deals Event Listeners
+    if (btnOpenAddDeal) btnOpenAddDeal.addEventListener('click', () => openDealModal('create'));
+    if (btnEmptyAddDeal) btnEmptyAddDeal.addEventListener('click', () => openDealModal('create'));
+    if (btnCloseDealModal) btnCloseDealModal.addEventListener('click', closeDealModal);
+    if (btnCancelDealModal) btnCancelDealModal.addEventListener('click', closeDealModal);
+    if (dealModalBackdrop) dealModalBackdrop.addEventListener('click', closeDealModal);
+
+    if (btnSeedHistoryDeals) btnSeedHistoryDeals.addEventListener('click', seedHistoricalDeals);
+    if (btnEmptySeedDeals) btnEmptySeedDeals.addEventListener('click', seedHistoricalDeals);
+    if (btnCopyWaSummary) btnCopyWaSummary.addEventListener('click', openWaSummaryModal);
+    if (btnExportZohoCsv) btnExportZohoCsv.addEventListener('click', exportDealsZohoCsv);
+    if (btnRefreshDeals) btnRefreshDeals.addEventListener('click', fetchDeals);
+
+    if (btnCloseWaModal) btnCloseWaModal.addEventListener('click', closeWaSummaryModal);
+    if (waSummaryModalBackdrop) waSummaryModalBackdrop.addEventListener('click', closeWaSummaryModal);
+    if (btnCopyWaAgain) {
+      btnCopyWaAgain.addEventListener('click', () => {
+        navigator.clipboard?.writeText(waSummaryTextarea.value);
+        btnCopyWaAgain.textContent = '✓ Copied!';
+        setTimeout(() => { btnCopyWaAgain.textContent = '📋 Copy Text'; }, 1500);
+      });
+    }
+
+    if (btnShowAllMonths) {
+      btnShowAllMonths.addEventListener('click', () => {
+        dealsFilterMonth.value = 'all';
+        dealsFilterStatus.value = 'all';
+        renderDealsDashboard();
+      });
+    }
+    if (kpiCardPending) {
+      kpiCardPending.addEventListener('click', () => {
+        dealsFilterStatus.value = 'unpaid_all';
+        renderDealsDashboard();
+      });
+    }
+    if (kpiCardHolding) {
+      kpiCardHolding.addEventListener('click', () => {
+        dealsFilterStatus.value = 'holding';
+        renderDealsDashboard();
+      });
+    }
+
+    dealsSearchInput.addEventListener('input', renderDealsDashboard);
+    dealsFilterMonth.addEventListener('change', renderDealsDashboard);
+    dealsFilterStatus.addEventListener('change', renderDealsDashboard);
+    dealsFilterAgent.addEventListener('change', renderDealsDashboard);
+    dealsFilterZoho.addEventListener('change', renderDealsDashboard);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (dealModalOverlay && dealModalOverlay.classList.contains('open')) closeDealModal();
+        if (waSummaryModalOverlay && waSummaryModalOverlay.classList.contains('open')) closeWaSummaryModal();
+      }
+    });
 
     // Initialize
     checkAuth();

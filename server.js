@@ -6,6 +6,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import Razorpay from 'razorpay';
 import crypto from 'crypto';
+import dealsHandler from './api/deals.js';
 
 dotenv.config();
 
@@ -1054,6 +1055,13 @@ app.post('/api/rooms/fetch-stayforall', async (req, res) => {
     console.error('StayforAll extraction error:', error);
     res.status(500).json({ error: 'Failed to parse StayforAll room', details: error.message });
   }
+});
+
+// Deals & Receivables Ledger Routes (delegates to shared Vercel/Express handler)
+app.all('/api/deals', (req, res) => dealsHandler(req, res));
+app.all('/api/deals/:id', (req, res) => {
+  req.query = { ...req.query, id: req.params.id };
+  return dealsHandler(req, res);
 });
 
 app.listen(PORT, () => {
